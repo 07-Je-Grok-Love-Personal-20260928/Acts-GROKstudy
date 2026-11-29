@@ -178,19 +178,7 @@ if(topBtn)topBtn.addEventListener('click',function(){scrollTo({top:0,behavior:'s
 $('#navbtn').addEventListener('click',function(e){e.stopPropagation();$('#navdrop').classList.toggle('open')});
 document.addEventListener('click',function(e){if(!e.target.closest('#navdrop'))$('#navdrop').classList.remove('open')});
 /* theme moved to the bottom-right dock (v4) */
-/* progress, scrollspy, totop */
-var links=$$('#toc a'),heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}),prog=$('#prog'),top=$('#totop'),ticking=false;
-function onScroll(){
-  var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,max=h.scrollHeight-h.clientHeight;
-  if(prog)prog.style.width=(max>0?sc/max*100:0)+'%';
-  if(top)top.classList.toggle('show',sc>600);
-  var cur=-1;for(var i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<120)cur=i;else if(heads[i])break}
-  links.forEach(function(a,i){a.classList.toggle('act',i===cur)});
-  if(cur>=0&&wide()&&toc){var a=links[cur],tr=toc.getBoundingClientRect(),ar=a.getBoundingClientRect();if(ar.top<tr.top+60||ar.bottom>tr.bottom-20)toc.scrollTop+=ar.top-tr.top-tr.height/3}
-  ticking=false;
-}
-addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
-if(top)top.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+/* leftover per-frame scrollspy removed in v4 (IO spy + onScrollLite remain) */
 /* reveal */
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});

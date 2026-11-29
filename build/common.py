@@ -3,7 +3,7 @@ import json, re, html as H
 from rcuv import verses
 import vref
 CCI = "/workspace/cci"
-VER = "v4.0.0"; DATE = "2026-11-29"; ASSET_V = "20261129b"
+VER = "v4.0.0"; DATE = "2026-11-29"; ASSET_V = "20261129c"
 def strip(t): return re.sub(r'\^\d+', '', t)
 _c = json.load(open(f"{CCI}/creeds.json")); _h = json.load(open(f"{CCI}/heidelberg.json"))
 _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json"))
@@ -261,7 +261,7 @@ def tocbar(body):
     top=[(hid,lab) for lv,hid,lab in items if lv==2]
     if not top: return ""
     links="".join(f'<a href="#{esc(hid)}">{toc_icon(lab)} <span>{esc(_plain_lab(lab))}</span></a>' for hid,lab in top)
-    return f'<div id="tocbar" class="tocbar" hidden><div class="tocbar-in">{links}</div><button type="button" class="tocbar-x" id="tocbarx" aria-label="隐藏横栏目录">隐藏横栏</button></div>'
+    return f'<div id="tocbar" class="tocbar" hidden><div class="tocbar-in">{links}</div><button type="button" class="tocbar-x" id="tocbarx" aria-label="隐藏横栏目录">隐藏</button></div>'
 
 THEMES = (("night","墨夜"),("dusk","暮蓝"),("light","素笺"),("mist","青雾"))
 
