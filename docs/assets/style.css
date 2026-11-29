@@ -404,6 +404,8 @@ html.toc-open .leaflet-control-container,html.toc-open .leaflet-tooltip{visibili
   .legend{padding:10px}
 }
 html.bar-on{--barh:44px}
+html.bar-on #tocwrap,html.bar-on .navdrop{top:calc(var(--hh) + var(--barh))}
+
 .tocbar{display:none;position:sticky;top:var(--hh);z-index:1180;align-items:center;gap:8px;height:var(--barh);padding:0 10px 0 12px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:none}
 html.bar-on .tocbar{display:flex}
 .tocbar[hidden]{display:none!important}
@@ -527,3 +529,6 @@ h2{letter-spacing:.01em}
 .vpx{color:var(--mut);font-size:14px}
 .vpn{margin-top:10px;color:var(--mut);font-size:13.5px}
 
+
+/* keep targets clear of sticky header + tocbar */
+main .vr,.flip,.anim-play,.srcs button,details>summary,.maptools .lb,#toc-ex,#toc-cl,.toc-row .tw,.dock,a[href^="#"]{scroll-margin-top:calc(var(--hh) + var(--barh,0px) + 10px)}

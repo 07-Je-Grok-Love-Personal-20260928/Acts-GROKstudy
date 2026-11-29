@@ -3,7 +3,7 @@ import json, re, html as H
 from rcuv import verses
 import vref
 CCI = "/workspace/cci"
-VER = "v4.0.0"; DATE = "2026-11-29"; ASSET_V = "20261129a"
+VER = "v4.0.0"; DATE = "2026-11-29"; ASSET_V = "20261129b"
 def strip(t): return re.sub(r'\^\d+', '', t)
 _c = json.load(open(f"{CCI}/creeds.json")); _h = json.load(open(f"{CCI}/heidelberg.json"))
 _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json"))

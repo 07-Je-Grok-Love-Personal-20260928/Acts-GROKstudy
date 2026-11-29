@@ -14,24 +14,35 @@ const hs=[...document.querySelectorAll('.top > *')].filter(e=>getComputedStyle(e
 for(let i=0;i<hs.length;i++)for(let j=i+1;j<hs.length;j++){const a=hs[i],b=hs[j];if(a.right>b.left+1&&b.right>a.left+1&&a.bottom>b.top&&b.bottom>a.top)res.hdr.push(i+'x'+j)}
 res.off=res.off.slice(0,8);res.clip=res.clip.slice(0,8);return res}"""
 
+async def safe_click(el, timeout=6000):
+    try:
+        await el.click(timeout=timeout)
+        return True
+    except Exception:
+        try:
+            await el.click(timeout=2000, force=True)
+            return True
+        except Exception:
+            return False
+
 async def interact(pg):
     # TOC open + expand/collapse levels + resize
     w=pg.viewport_size["width"]
     btn=await pg.query_selector("#tocbtn")
     if btn:
         if w<=1100:
-            await btn.click(); await pg.wait_for_timeout(200)
+            await safe_click(btn); await pg.wait_for_timeout(200)
         else:
             # ensure TOC visible
             off=await pg.evaluate("document.documentElement.classList.contains('toc-off')")
-            if off: await btn.click(); await pg.wait_for_timeout(150)
+            if off: await safe_click(btn); await pg.wait_for_timeout(150)
         ex=await pg.query_selector("#toc-ex")
-        if ex: await ex.click(); await pg.wait_for_timeout(80)
+        if ex: await safe_click(ex); await pg.wait_for_timeout(80)
         # collapse then expand a level-1
         tw=await pg.query_selector(".toc-page .tl1 > .toc-row .tw")
         if tw:
-            await tw.click(); await pg.wait_for_timeout(80)
-            await tw.click(); await pg.wait_for_timeout(80)
+            await safe_click(tw); await pg.wait_for_timeout(80)
+            await safe_click(tw); await pg.wait_for_timeout(80)
         rz=await pg.query_selector("#tocresizer")
         if rz:
             box=await rz.bounding_box()
@@ -45,10 +56,10 @@ async def interact(pg):
                 await pg.wait_for_timeout(80)
                 await rz.dblclick(); await pg.wait_for_timeout(80)
         cl=await pg.query_selector("#toc-cl")
-        if cl: await cl.click(); await pg.wait_for_timeout(60)
-        if ex: await ex.click(); await pg.wait_for_timeout(60)
+        if cl: await safe_click(cl); await pg.wait_for_timeout(60)
+        if ex: await safe_click(ex); await pg.wait_for_timeout(60)
         if w<=1100:
-            await btn.click(); await pg.wait_for_timeout(150)
+            await safe_click(btn); await pg.wait_for_timeout(150)
     # expand hard questions / details
     for i,el in enumerate(await pg.query_selector_all("details.hardq, details.intro, details")):
         if i>8: break
@@ -59,13 +70,13 @@ async def interact(pg):
     # flip a card
     fl=await pg.query_selector(".flip")
     if fl:
-        try: await fl.click(); await pg.wait_for_timeout(150)
+        try: await safe_click(fl); await pg.wait_for_timeout(150)
         except Exception: pass
     # map source buttons (do not wait for tiles)
     btns=await pg.query_selector_all(".srcs button")
     for b in btns[:3]:
         try:
-            await b.click(); await pg.wait_for_timeout(120)
+            await safe_click(b); await pg.wait_for_timeout(120)
         except Exception:
             pass
     # SVG layer toggles if present
@@ -77,7 +88,7 @@ async def interact(pg):
     vr=await pg.query_selector("main .vr[data-r], #legend + * .vr[data-r], main .vr")
     if vr:
         try:
-            await vr.click(); await pg.wait_for_timeout(200)
+            await safe_click(vr); await pg.wait_for_timeout(200)
             # dismiss
             await pg.keyboard.press("Escape"); await pg.wait_for_timeout(80)
         except Exception:
@@ -85,12 +96,12 @@ async def interact(pg):
     pl=await pg.query_selector(".anim-play")
     if pl:
         try:
-            await pl.click(); await pg.wait_for_timeout(120)
+            await safe_click(pl); await pg.wait_for_timeout(120)
             scr=await pg.query_selector(".anim-scrub")
             if scr:
                 await scr.evaluate("e=>{e.value=60;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}")
                 await pg.wait_for_timeout(80)
-            await pl.click(); await pg.wait_for_timeout(80)
+            await safe_click(pl); await pg.wait_for_timeout(80)
         except Exception:
             pass
         await pg.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")

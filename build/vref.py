@@ -53,7 +53,13 @@ def _span(txt,code,c1,v1,c2,v2):
 def _rng(code,c,v,e,ev):
     c=int(c); v=int(v)
     if ev: c2=int(e); v2=int(ev)
-    elif e: c2=c; v2=int(e)
+    elif e:
+        e=int(e)
+        # 徒9:32–10 → from 9:32 through the end of chapter 10
+        if e < v and ok(code, e):
+            c2, v2 = e, VC[code][e]
+        else:
+            c2, v2 = c, e
     else: c2,v2=c,v
     if not ok(code,c,v) or not ok(code,c2,v2) or (c2,v2)<(c,v): return None
     return c,v,c2,v2
