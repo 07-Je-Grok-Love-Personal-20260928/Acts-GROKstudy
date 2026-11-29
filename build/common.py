@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 import json, re, html as H
-from bible import verses
+from rcuv import verses
+import vref
 CCI = "/workspace/cci"
-VER = "v3.1.0"; DATE = "2026-11-14"; ASSET_V = "20261114h"
+VER = "v4.0.0"; DATE = "2026-11-29"; ASSET_V = "20261129a"
 def strip(t): return re.sub(r'\^\d+', '', t)
 _c = json.load(open(f"{CCI}/creeds.json")); _h = json.load(open(f"{CCI}/heidelberg.json"))
 _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json"))
@@ -19,6 +20,12 @@ def dort_art(h, n):
     raise KeyError((h, n))
 def dort_body(h, n): return strip(dort_art(h, n)['text']).split('\n\n- ')[0].strip()
 def esc(s): return H.escape(s, quote=True)
+
+def vr_span(ref):
+    """Turn a compact ref (徒2:38) into a clickable RCUV popover span."""
+    w = vref.wrap_text(str(ref).strip(), None)
+    return w if 'data-r=' in w else f'<span class="vs0">{esc(ref)}</span>'
+
 
 def cq(item, compact=False):
     """返回逐字引文块（来自 ccifellowship.org）。item: ('hc',n[,excerpt]) / ('bc',n[,excerpt]) / ('dort',head,n[,excerpt])"""
@@ -60,8 +67,7 @@ def md(s):
     s = esc(s).replace("&quot;", "\"")
     def vref(m):
         r = H.unescape(m.group(1)); t = vtext(r)
-        if t: return f'<button type="button" class="vs" data-t="{esc(t)}">{esc(r)}</button>'
-        return f'<span class="vs0">{esc(r)}</span>'
+        return vr_span(r)
     s = re.sub(r'\{\{(.+?)\}\}', vref, s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<b class="key">\1</b>', s)
     s = re.sub(r'!!(.+?)!!', r'<span class="hard">\1</span>', s)
@@ -77,8 +83,7 @@ def md_rich(s):
     """Like md(), but keep literal HTML (trusted generator content such as speech grids)."""
     def vref(m):
         r = m.group(1); t = vtext(r)
-        if t: return f'<button type="button" class="vs" data-t="{esc(t)}">{esc(r)}</button>'
-        return f'<span class="vs0">{esc(r)}</span>'
+        return vr_span(r)
     s = re.sub(r'\{\{(.+?)\}\}', vref, s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<b class="key">\1</b>', s)
     s = re.sub(r'!!(.+?)!!', r'<span class="hard">\1</span>', s)
@@ -91,7 +96,7 @@ def md_rich(s):
 
 def verse_card(ref, cls=""):
     t = vtext(ref); assert t, ref
-    return f'<figure class="kv {cls}"><blockquote>{esc(t)}</blockquote><figcaption>— {esc(ref)}（和合本）</figcaption></figure>'
+    return f'<figure class="kv {cls}"><blockquote>{esc(t)}</blockquote><figcaption>— {vr_span(ref)}（和合本修订版）</figcaption></figure>'
 
 def callout(kind, title, body, hid=None):
     icon={"key":"⭐","hard":"⚠️","doc":"📖","app":"🌱","mem":"🧠"}[kind]
@@ -102,13 +107,13 @@ def callout(kind, title, body, hid=None):
 NAV = [("index.html","🏠","首页总览"),("bible.html","📜","整本圣经·圣约"),("intro.html","🧭","导论·结构"),("history.html","🗺️","时间·故事·地图"),
        ("culture.html","🏺","地理·历史·文化"),
        ("jerusalem.html","🔥","耶路撒冷 1–7"),("samaria.html","🌊","犹太撒玛利亚 8–12"),("missions.html","⛵","宣教旅行 13–19"),("rome.html","⛓️","往罗马 20–28"),
-       ("doctrine.html","📘","改革宗专题"),("creeds.html","✝️","三大信经"),("memory.html","🧠","记忆·自测"),("sources.html","🔖","来源·校验")]
+       ("threads.html","🧵","主线·专题"),("doctrine.html","📘","改革宗专题"),("creeds.html","✝️","三大信经"),("memory.html","🧠","记忆·自测"),("sources.html","🔖","来源·校验")]
 
 SITE = [
     ("总览与方法", ["index.html","bible.html","intro.html"]),
     ("时间与地理", ["history.html","culture.html"]),
     ("逐章深读", ["jerusalem.html","samaria.html","missions.html","rome.html"]),
-    ("教义与记忆", ["doctrine.html","creeds.html","memory.html","sources.html"]),
+    ("主线与教义", ["threads.html","doctrine.html","creeds.html","memory.html","sources.html"]),
 ]
 NAV_D = {h:(ic,t) for h,ic,t in NAV}
 _CN = "零一二三四五六七八九"
@@ -141,12 +146,32 @@ def _toc_items(body):
         items.pop(0)
     return items
 
+def toc_icon(label):
+    import re as _re
+    m=_re.match(r'^(\s*)([\U0001F300-\U0001FAFF\u2600-\u27BF\u2300-\u23FF][\uFE0F\u200D\U0001F300-\U0001FAFF]*)', label or "")
+    if m: return m.group(2)
+    keys=(('时间','⏱️'),('故事','📖'),('地图','🗺️'),('地理','🧭'),('文化','🏺'),('圣灵','🕊️'),('祷告','🙏'),('逼迫','⛓️'),
+          ('职分','👔'),('人物','👤'),('信条','📜'),('圣约','🤝'),('文学','✍️'),('书信','✉️'),('核心','💎'),('讲章','🎤'),
+          ('信经','✝️'),('记忆','🧠'),('来源','🔖'),('导论','🧭'),('圣经','📖'),('历史','🏛️'),('罗马','🏛️'),('耶路撒冷','🔥'),
+          ('撒马','🌊'),('宣教','⛵'),('旅行','⛵'),('会议','⚖️'),('船难','🌊'),('道路','🛤️'),('城市','🏙️'),('七教会','🕯️'),
+          ('版本','🗂️'),('校验','✅'),('说明','📌'),('应用','🌱'),('教义','📘'),('重点','⭐'),('难点','⚠️'),('总览','🗂️'),
+          ('结构','🧩'),('目的','🎯'),('大纲','📋'),('进展','📈'),('平行','🪞'),('图像','🖼️'),('专线','📍'))
+    for k,ic in keys:
+        if k in (label or ""): return ic
+    return '▸'
+
+def _plain_lab(label):
+    import re as _re
+    return _re.sub(r'^[\s\U0001F300-\U0001FAFF\u2600-\u27BF\u2300-\u23FF\uFE0F\u200D]+','', label or "").strip() or label
+
 def _li(level, hid, label, kids_html, num=None):
     has=bool(kids_html)
     tw=(f'<button type="button" class="tw" aria-expanded="true" aria-label="折叠「{esc(label)}」" data-for="{esc(hid)}"></button>'
         if has else '<span class="tw tw-sp" aria-hidden="true"></span>')
     badge=f'<span class="tn">{esc(num)}</span>' if num else ""
-    a=f'<a href="#{esc(hid)}" class="t{level}">{badge}{esc(label)}</a>'
+    ic=f'<span class="tic" aria-hidden="true">{toc_icon(label)}</span>'
+    lab=_plain_lab(label)
+    a=f'<a href="#{esc(hid)}" class="t{level}">{ic}{badge}{esc(lab)}</a>'
     inner=f'<div class="toc-row">{tw}{a}</div>'
     if has:
         return f'<li class="tl{level}" data-id="{esc(hid)}">{inner}<ol class="toc-kids">{kids_html}</ol></li>'
@@ -165,11 +190,14 @@ def toc_from(body):
         else:
             stack[-1]["ch"].append(node)
         stack.append(node)
-    def render(nodes, level):
+    def render(nodes, level, prefix=None):
         out=[]
         for i,n in enumerate(nodes,1):
-            kids=render(n["ch"], level+1) if n["ch"] else ""
-            num=cn_num(i) if level==1 else None
+            if level==1:
+                num=cn_num(i); pref=str(i)
+            else:
+                num=f"{prefix}.{i}"; pref=num
+            kids=render(n["ch"], level+1, pref) if n["ch"] else ""
             out.append(_li(level, n["id"], n["lab"], kids, num))
         return "".join(out)
     page_ol=render(root,1) or '<li class="leaf"><div class="toc-row"><span class="tw tw-sp"></span><a href="#main">本页</a></div></li>'
@@ -192,6 +220,65 @@ def site_toc(fn):
     out.append('</ol>')
     return "".join(out)
 
+
+# Per-page source / conversion / verification notes, rendered at the bottom.
+PAGE_NOTES = {
+  "index.html": ["本页图示、学习路线与口诀为本站整理，便于记忆，不是任何教会的正式文件。"],
+  "bible.html": ["本页圣约与圣经神学脉络为本站欧陆改革宗学习整理；信条引文逐字取自 CCI，经文弹出为和合本修订版。"],
+  "intro.html": ["导论中的年代、五个目的与文学结构为本站整理；进展报告经文以和合本修订版弹出核对。"],
+  "history.html": ["年表年代多为保守学者常用的近似值；定年锚点包括亚基帕一世之死（44）、革老丢逐犹太人（49）、迦流铭文（51–52）、非斯都接任（约 59/60）。","地图底图为 Natural Earth（公有领域，离线可用）；路线为示意线，不代表精确的古代道路。在线实景图来自 OpenStreetMap、Esri、OpenTopoMap 等第三方图块，失败时自动切换。"],
+  "culture.html": ["行省、大道、海路、城市考古与宗教札记为本站学习整理，结合使徒行传叙事与公开历史地理资料。","每幅图均为离线示意图 + 多源在线实景图；底图来源见页底通注。示意图路线不代表精确古道。"],
+  "jerusalem.html": ["逐章讲解、思维导图与讲章剖析为本站学习整理；信条引文逐字取自 CCI。"],
+  "samaria.html": ["逐章讲解、思维导图与讲章剖析为本站学习整理；信条引文逐字取自 CCI。"],
+  "missions.html": ["逐章讲解、思维导图与讲章剖析为本站学习整理；信条引文逐字取自 CCI。"],
+  "rome.html": ["逐章讲解、思维导图、船难示意与讲章剖析为本站学习整理；信条引文逐字取自 CCI。"],
+  "threads.html": ["主线专题（圣灵、职分、祷告、受苦、人物、文学结构、行传与书信对照、信条索引）为本站按三项联合信条整理的学习提纲，不是教会正式文件。"],
+  "doctrine.html": ["十二个教义主题为本站提纲；CCI 与威斯敏斯特引文均按原文逐字核对。"],
+  "creeds.html": ["三大普世信经正文、导言与三项联合信条引文逐字取自 ccifellowship.org《敬拜手册》。分行只为便于背诵，标点与字词不改。朗读使用浏览器内置语音合成，音色因设备而异。"],
+  "memory.html": ["口诀、翻卡、填空、小考与 28 天计划为本站记忆工具；钥节弹出为和合本修订版。"],
+  "sources.html": ["本页集中列出引用来源与自动校验结果。构建时会联网对照 ccifellowship.org 与本地缓存。"],
+}
+
+def src_footer(fn):
+    common = [
+        '信经与信条引文逐字取自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>，构建时由程序与现场页面逐字核对。',
+        '点按经文出处弹出的正文为<strong>和合本修订版（RCUV 2010，简体）</strong>，取自信望爱站 <a href="https://bible.fhl.net/" target="_blank" rel="noopener">bible.fhl.net</a> JSON API（参数 version=rcuv、gb=1）。构建时只打包本站实际引用的经节，供离线弹出；亦可在弹出层打开 bible.com 阅读全章。',
+        '离线地图底图为 Natural Earth（公有领域）。在线实景图来自 OpenStreetMap、Esri、OpenTopoMap、OSM Humanitarian、OSM Deutschland；某一源失败会自动改换下一个。示意图始终离线可用。Leaflet 为自托管，无 CDN。',
+        '讲解、图表、动画、口诀与专题提纲为本站学习整理，不是任何教会的正式文件；权威在圣经，其次在教会公认的信条。',
+        '本站由 Markdown / 结构化文稿与公开网页资料编制为静态 HTML，不保留原 PDF 或扫描件的页码标记；段落按全宽重排。',
+    ]
+    items = list(PAGE_NOTES.get(fn, [])) + common
+    lis = "".join(f"<li>{x}</li>" for x in items)
+    return (f'<section class="srcfoot" id="src-notes"><details>'
+            f'<summary>来源与说明</summary><ol>{lis}</ol>'
+            f'<p class="src-id">使徒行传深读 · acts-{DATE.replace("-","")}-{VER}-GROKstudy</p>'
+            f'</details></section>')
+
+def tocbar(body):
+    items=_toc_items(body)
+    l1=[(hid,lab) for lv,hid,lab in items if lv==2]  # wait, h2 is level 2 in html, we store int(lv) from h2-h4 so L1 is lv==2
+    # items lv is 2,3,4 from h2,h3,h4. First visible level after strip is 2.
+    top=[(hid,lab) for lv,hid,lab in items if lv==2]
+    if not top: return ""
+    links="".join(f'<a href="#{esc(hid)}">{toc_icon(lab)} <span>{esc(_plain_lab(lab))}</span></a>' for hid,lab in top)
+    return f'<div id="tocbar" class="tocbar" hidden><div class="tocbar-in">{links}</div><button type="button" class="tocbar-x" id="tocbarx" aria-label="隐藏横栏目录">隐藏横栏</button></div>'
+
+THEMES = (("night","墨夜"),("dusk","暮蓝"),("light","素笺"),("mist","青雾"))
+
+def dock_html():
+    th="".join(f'<button type="button" class="dock-th" data-theme-set="{k}" title="{esc(n)}" aria-label="{esc(n)}主题"><i class="th-{k}"></i></button>' for k,n in THEMES)
+    return (f'<div id="launch" class="launch">'
+            f'<button type="button" id="launchbtn" class="launch-dots" aria-label="打开工具与主题" aria-expanded="false" title="工具与主题"><i></i><i></i></button>'
+            f'<div id="dock" class="dock" hidden role="toolbar" aria-label="工具与主题">'
+            f'{th}'
+            f'<span class="dock-sep" aria-hidden="true"></span>'
+            f'<button type="button" data-go="back" title="后退" aria-label="后退">←</button>'
+            f'<button type="button" data-go="fwd" title="前进" aria-label="前进">→</button>'
+            f'<button type="button" data-go="top" title="到顶部" aria-label="到顶部">↑</button>'
+            f'<button type="button" data-go="bottom" title="到底部" aria-label="到底部">↓</button>'
+            f'<a href="index.html" title="首页" aria-label="首页">⌂</a>'
+            f'</div></div>')
+
 def page(fn, title, sub, body, hero_cls="", extra_head="", maps=False):
     nav = "".join(f'<a href="{h}" class="{"on" if h==fn else ""}"><span>{i}</span>{t}</a>' for h, i, t in NAV)
     idx = [h for h, _, _ in NAV].index(fn)
@@ -200,12 +287,12 @@ def page(fn, title, sub, body, hero_cls="", extra_head="", maps=False):
     maps_js = (f'<script src="assets/maps-data.js?v={ASSET_V}" defer></script><script src="assets/maps.js?v={ASSET_V}" defer></script>' if maps else '')
     return f'''<!doctype html><html lang="zh-CN" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(title)+" · 使徒行传深读 GROKstudy" if fn!="index.html" else "使徒行传深读 GROKstudy"}</title><meta name="description" content="{esc(sub)}">
-<script>try{{var t=localStorage.getItem('acts-theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('acts-toc')==='0')document.documentElement.classList.add('toc-off');var w=localStorage.getItem('acts-tocw');if(w){{var n=+w;if(n>=220&&n<=640)document.documentElement.style.setProperty('--tocw',n+'px')}}}}catch(e){{}}</script>
+<script>try{{var t=localStorage.getItem('acts-theme');if(['night','dusk','light','mist'].indexOf(t)>=0)document.documentElement.dataset.theme=t;if(localStorage.getItem('acts-toc')==='0')document.documentElement.classList.add('toc-off');if(localStorage.getItem('acts-tocbar')!=='0')document.documentElement.classList.add('bar-on');var w=localStorage.getItem('acts-tocw');if(w){{var n=+w;if(n>=220&&n<=640)document.documentElement.style.setProperty('--tocw',n+'px')}}}}catch(e){{}}</script>
 <link rel="stylesheet" href="assets/style.css?v={ASSET_V}">{extra_head}</head><body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div><div id="prog"></div>
 <header class="top"><button id="tocbtn" class="ib" aria-label="目录" title="显示/隐藏目录 (T)">☰</button><a class="brand" href="index.html">🔥 使徒行传<b>深读</b></a>
-<nav class="mainnav">{nav}</nav><button id="navbtn" class="ib" aria-label="页面菜单">▦</button><button id="themebtn" class="ib" aria-label="切换主题" title="切换明暗">🌗</button></header>
-<div class="navdrop" id="navdrop">{nav}</div>
+<nav class="mainnav">{nav}</nav><button id="navbtn" class="ib" aria-label="页面菜单">▦</button><button type="button" id="barbtn" class="ib" aria-label="显示或隐藏横栏目录" title="横栏目录">☰̅</button></header>
+<div class="navdrop" id="navdrop">{nav}</div>{tocbar(body)}
 <div id="tocwrap"><aside id="toc" aria-label="目录"><div class="toc-h"><b>📑 目录</b>
 <div class="toc-tools"><button type="button" class="btn ghost sm" id="toc-ex" title="展开全部">全部展开</button>
 <button type="button" class="btn ghost sm" id="toc-cl" title="收起二级与三级">收起下级</button>
@@ -221,15 +308,16 @@ def page(fn, title, sub, body, hero_cls="", extra_head="", maps=False):
 <div class="legend glass" id="legend"><b class="lg-t">笔记标记</b>
 <span class="key">重点</span><span class="hard">难点</span><span class="cov">圣约神学</span><span class="term">术语</span>
 <mark class="hl">底纹必记</mark><span class="mk-u">实线强调</span><span class="mk-d">虚线提示</span><span class="mk-w">波浪易错</span>
-<button type="button" class="vs" data-t="点按蓝色经文出处，可弹出和合本经文。">经文出处</button>
+<span class="lg-vr">📖 点按经文出处弹出和合本修订版</span>
 <span class="lg-cci">📘📗📕 CCI 逐字引文</span>
 <span class="lg-co co-key">⭐ 重点框</span><span class="lg-co co-hard">⚠️ 难点框</span><span class="lg-co co-doc">📖 教义框</span><span class="lg-co co-app">🌱 应用框</span><span class="lg-co co-mem">🧠 记忆钩</span>
 </div>
 {body}
 {pn}
-<footer class="foot glass"><p>使徒行传深读 · acts-{DATE.replace("-","")}-{VER}-GROKstudy · 信经与信条引文逐字取自 <a href="https://ccifellowship.org/books/book-of-praise" target="_blank" rel="noopener">ccifellowship.org《敬拜手册》</a>（构建时程序核对）；经文为和合本。讲解、图表与口诀为本站学习整理。</p></footer>
-</main><button id="totop" class="fab" aria-label="回到顶部">↑</button>
-{maps_js}<script src="assets/anim.js?v={ASSET_V}" defer></script><script src="assets/app.js?v={ASSET_V}" defer></script></body></html>'''
+{src_footer(fn)}
+</main>
+{dock_html()}
+{maps_js}<script src="assets/anim.js?v={ASSET_V}" defer></script><script src="assets/verse.js?v={ASSET_V}" defer></script><script src="assets/app.js?v={ASSET_V}" defer></script></body></html>'''
 
 _W = json.load(open("/workspace/Westminster-Standards-GROKstudy/generator/data/standards.json"))
 def _ws(t): return re.sub(r'⟦\d+⟧', '', t)

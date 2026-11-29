@@ -177,7 +177,7 @@ if(topBtn)topBtn.addEventListener('click',function(){scrollTo({top:0,behavior:'s
 /* nav dropdown + theme */
 $('#navbtn').addEventListener('click',function(e){e.stopPropagation();$('#navdrop').classList.toggle('open')});
 document.addEventListener('click',function(e){if(!e.target.closest('#navdrop'))$('#navdrop').classList.remove('open')});
-$('#themebtn').addEventListener('click',function(){var t=html.dataset.theme==='light'?'night':'light';html.dataset.theme=t;store('acts-theme',t)});
+/* theme moved to the bottom-right dock (v4) */
 /* progress, scrollspy, totop */
 var links=$$('#toc a'),heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))}),prog=$('#prog'),top=$('#totop'),ticking=false;
 function onScroll(){
@@ -312,4 +312,94 @@ document.addEventListener('pointerover',function(e){
   if(document.readyState==='complete') delay();
   else addEventListener('load', delay);
 })();
+})();
+
+
+/* v4: theme dock, horizontal TOC bar, focus subtree, native-feel in-page scroll */
+(function(){
+  var html=document.documentElement;
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+
+  /* dock */
+  var launch=$('#launchbtn'), dock=$('#dock');
+  function setTheme(name){
+    html.dataset.theme=name; store('acts-theme',name);
+    $$('.dock-th').forEach(function(b){b.classList.toggle('on',b.dataset.themeSet===name)});
+  }
+  setTheme(html.dataset.theme||'night');
+  if(launch&&dock){
+    launch.addEventListener('click',function(e){e.stopPropagation();var on=launch.getAttribute('aria-expanded')==='true';launch.setAttribute('aria-expanded',on?'false':'true');dock.hidden=on});
+    document.addEventListener('click',function(e){if(!e.target.closest('#launch')){launch.setAttribute('aria-expanded','false');dock.hidden=true}});
+    dock.addEventListener('click',function(e){
+      var th=e.target.closest('[data-theme-set]'); if(th){setTheme(th.dataset.themeSet);return}
+      var go=e.target.closest('[data-go]'); if(!go) return;
+      var k=go.dataset.go;
+      if(k==='back') history.back();
+      else if(k==='fwd') history.forward();
+      else if(k==='top') window.scrollTo({top:0,behavior:'smooth'});
+      else if(k==='bottom') window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});
+    });
+  }
+
+  /* horizontal TOC bar */
+  var bar=$('#tocbar'), barbtn=$('#barbtn'), barx=$('#tocbarx');
+  function showBar(on){
+    html.classList.toggle('bar-on',!!on);
+    if(bar) bar.hidden=!on;
+    store('acts-tocbar', on?'1':'0');
+  }
+  if(bar && html.classList.contains('bar-on')) bar.hidden=false;
+  if(barbtn) barbtn.addEventListener('click',function(){showBar(!html.classList.contains('bar-on'))});
+  if(barx) barx.addEventListener('click',function(){showBar(false)});
+
+  /* current L1 subtree to top, others collapse to level 1 */
+  function focusTree(hid){
+    var page=$('.toc-page'); if(!page||!hid) return;
+    var li=page.querySelector('li[data-id="'+CSS.escape(hid)+'"]');
+    if(!li) return;
+    var l1=li.classList.contains('tl1')?li:li.closest('.tl1');
+    if(!l1) return;
+    $$('.toc-page > .tl1').forEach(function(n){
+      var on=n===l1;
+      n.classList.toggle('toc-focus',on);
+      n.classList.toggle('toc-dim',!on);
+      var tw=n.querySelector(':scope > .toc-row .tw');
+      if(tw) tw.setAttribute('aria-expanded', on?'true':'false');
+    });
+    /* keep the target's ancestor path open */
+    var p=li;
+    while(p && p!==l1){
+      if(p.matches('li')){
+        var tw=p.querySelector(':scope > .toc-row .tw');
+        if(tw) tw.setAttribute('aria-expanded','true');
+      }
+      p=p.parentElement;
+    }
+  }
+  /* hook existing spy: when .act is set, focus its tree */
+  var mo=new MutationObserver(function(){
+    var a=$('.toc-page a.act'); if(a){ var li=a.closest('li'); if(li) focusTree(li.getAttribute('data-id')); }
+    var href=a && a.getAttribute('href');
+    if(href && href.charAt(0)==='#'){
+      $$('.tocbar-in a').forEach(function(x){x.classList.toggle('on', x.getAttribute('href')===href || /* l1 match */ false)});
+      /* mark l1 bar link */
+      var l1=a.closest('.tl1'); var id=l1 && l1.getAttribute('data-id');
+      if(id) $$('.tocbar-in a').forEach(function(x){x.classList.toggle('on', x.getAttribute('href')==='#'+id)});
+    }
+  });
+  var tp=$('.toc-page'); if(tp) mo.observe(tp,{subtree:true,attributes:true,attributeFilter:['class']});
+
+  /* in-page links: smooth scroll only when the user asked (click), wheel stays instant */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id=a.getAttribute('href').slice(1); if(!id) return;
+    var el=document.getElementById(id); if(!el) return;
+    e.preventDefault();
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    try{history.replaceState(null,'','#'+id)}catch(err){}
+    focusTree(id);
+  });
 })();

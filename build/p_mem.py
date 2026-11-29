@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import json, re
-from common import md, esc, vtext
+from common import vr_span,  md, esc, vtext
 from chap import SEC
 def plain(s): return re.sub(r'\{\{(.+?)\}\}',r'\1',re.sub(r'(\*\*|!!|==|\[\[|\]\])','',s))
 def data(chs):
@@ -14,7 +14,7 @@ def build(chs):
     b=['<h2 id="m1">一、28 章口诀（四段）</h2><div class="mnem glass reveal">'+"".join(f'<p class="big" style="color:{SEC[g][1]}"><small>{r} 章</small> {t}</p><p class="note">{d}</p>' for g,r,t,d in MN)+'<p class="note">总口诀：<b class="key">“京 · 犹撒 · 旅 · 罗”</b>——耶路撒冷（7 章）、犹太撒马利亚（5 章）、宣教旅行（7 章）、往罗马（9 章）：7-5-7-9，合 28 章。</p></div>']
     b.append('<div class="chips">'+"".join(f'<a class="chip" href="{d["pg"]}" style="--c:{d["c"]}"><span>{d["ic"]}</span>{d["ab"]}<small>{d["kw"]}</small></a>' for d in D)+'</div>')
     b.append('<h3 id="m1b">🔢 数字记忆</h3><div class="tbl"><table><tbody>'+"".join(f'<tr><td><b class="key">{a}</b></td><td>{md(c)}</td></tr>' for a,c in [("1:8","全书大纲：耶路撒冷 → 犹太 → 撒马利亚 → 地极"),("40","复活后显现四十天（{{徒1:3}}）"),("120","楼上祷告的人数（{{徒1:15}}）"),("3000 / 5000","五旬节受洗三千（2:41）；男丁约五千（4:4）"),("7","选立七位执事（6:3）"),("3","保罗归信讲述三次（9、22、26）；三次宣教旅行；三位官员宣告无罪"),("6","六个进展报告：6:7 · 9:31 · 12:24 · 16:5 · 19:20 · 28:31"),("276","船上的人数（{{徒27:37}}）"),("2","在凯撒利亚两年（24:27）、在罗马两年（28:30）")])+'</tbody></table></div>')
-    b.append('<h2 id="m2">二、28 章钥字 + 钥节 + 记忆钩</h2><div class="tbl"><table><thead><tr><th>章</th><th>钥字</th><th>钥节</th><th>记忆钩</th><th>何时 · 何地</th></tr></thead><tbody>'+"".join(f'<tr style="--c:{d["c"]}"><td class="bk"><a href="{d["pg"]}">{d["ic"]} {d["n"]}</a></td><td><b class="key">{d["kw"]}</b></td><td><button type="button" class="vs" data-t="{esc(d["kvt"])}">{d["kv"]}</button></td><td>{esc(d["mn"])}</td><td><small>{esc(d["date"])} · {esc(d["place"])}</small></td></tr>' for d in D)+'</tbody></table></div>')
+    b.append('<h2 id="m2">二、28 章钥字 + 钥节 + 记忆钩</h2><div class="tbl"><table><thead><tr><th>章</th><th>钥字</th><th>钥节</th><th>记忆钩</th><th>何时 · 何地</th></tr></thead><tbody>'+"".join(f'<tr style="--c:{d["c"]}"><td class="bk"><a href="{d["pg"]}">{d["ic"]} {d["n"]}</a></td><td><b class="key">{d["kw"]}</b></td><td>{vr_span(d["kv"])}</td><td>{esc(d["mn"])}</td><td><small>{esc(d["date"])} · {esc(d["place"])}</small></td></tr>' for d in D)+'</tbody></table></div>')
     b.append('<h2 id="m3">三、记忆卡（点按翻转）</h2><div class="fc-tools"><button id="fcshuf" class="btn">🔀 打乱</button><button id="fcall" class="btn">🔁 全部翻回</button></div><div class="cards" id="fcards">'+"".join(f'<div class="flip sm" tabindex="0" role="button" style="--gc:{d["c"]}"><div class="fi-in"><div class="ff"><span>{d["ic"]}</span><b>{d["n"]}</b><em>钥字？钥节？</em></div><div class="fb"><b class="key">{d["kw"]}</b><p>{esc(d["kvt"])}</p><small>— {d["kv"]}</small></div></div></div>' for d in D)+'</div>')
     b.append('<h2 id="m4">四、钥节填空</h2><div class="cloze" id="cloze"></div><p class="note">随机挖去钥节中的一个词，点按“显示”核对。刷新页面换一组。</p>')
     b.append('<h2 id="m5">五、自测小考</h2><div class="quiz glass" id="quiz"><div class="qz-h"><span id="qzn">第 1 题</span><span id="qzs">得分 0</span></div><p class="qz-q" id="qzq"></p><div class="qz-o" id="qzo"></div><p class="qz-f" id="qzf" aria-live="polite"></p><div class="qz-b"><button class="btn" id="qznext">下一题 ➜</button><button class="btn ghost" id="qzre">重新开始</button></div></div>')

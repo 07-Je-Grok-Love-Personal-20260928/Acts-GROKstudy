@@ -74,6 +74,14 @@ async def interact(pg):
         try: await b.click(); await pg.wait_for_timeout(80)
         except Exception: pass
     # animation play / scrub
+    vr=await pg.query_selector("main .vr[data-r], #legend + * .vr[data-r], main .vr")
+    if vr:
+        try:
+            await vr.click(); await pg.wait_for_timeout(200)
+            # dismiss
+            await pg.keyboard.press("Escape"); await pg.wait_for_timeout(80)
+        except Exception:
+            pass
     pl=await pg.query_selector(".anim-play")
     if pl:
         try:

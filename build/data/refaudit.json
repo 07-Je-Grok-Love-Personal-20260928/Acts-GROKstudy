@@ -1,0 +1,77 @@
+{
+  "refs": 1612,
+  "pages": {
+    "index.html": 3,
+    "bible.html": 113,
+    "intro.html": 58,
+    "history.html": 16,
+    "culture.html": 28,
+    "jerusalem.html": 163,
+    "samaria.html": 109,
+    "missions.html": 162,
+    "rome.html": 192,
+    "threads.html": 28,
+    "doctrine.html": 66,
+    "creeds.html": 56,
+    "memory.html": 28,
+    "sources.html": 0
+  },
+  "unique": 721,
+  "unparsed": [
+    {
+      "page": "history.html",
+      "hit": "徒9:32",
+      "ctx": " 彼得在吕大、约帕；哥尼流归主（徒9:32–10） 约 38–40 "
+    },
+    {
+      "page": "history.html",
+      "hit": "徒15:36",
+      "ctx": "，约46–48） 第二次宣教旅行（徒15:36–18:22，约49–52） 第三"
+    },
+    {
+      "page": "history.html",
+      "hit": "徒18:23",
+      "ctx": "，约49–52） 第三次宣教旅行（徒18:23–21:17，约52–57） 被押"
+    },
+    {
+      "page": "culture.html",
+      "hit": "徒9:32",
+      "ctx": " 彼得：吕大、约帕、凯撒利亚（徒9:32–10） ▶ 播放 "
+    },
+    {
+      "page": "samaria.html",
+      "hit": "徒9:32",
+      "ctx": " 彼得：吕大、约帕、凯撒利亚（徒9:32–10） ▶ 播放 "
+    }
+  ],
+  "rcuv": {
+    "refs": 1612,
+    "unique_refs": 721,
+    "pages": {
+      "index.html": 3,
+      "bible.html": 113,
+      "intro.html": 58,
+      "history.html": 16,
+      "culture.html": 28,
+      "jerusalem.html": 163,
+      "samaria.html": 109,
+      "missions.html": 162,
+      "rome.html": 192,
+      "threads.html": 28,
+      "doctrine.html": 66,
+      "creeds.html": 56,
+      "memory.html": 28,
+      "sources.html": 0
+    },
+    "needed": 1288,
+    "embedded": 1286,
+    "missing": [],
+    "omitted_in_rcuv": [
+      "ACT.8.37",
+      "ACT.15.34"
+    ],
+    "chapters_with_headings": 59,
+    "books": 38,
+    "kb": 159
+  }
+}

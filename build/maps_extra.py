@@ -238,6 +238,19 @@ def extra_cfgs():
     add("appia", color="#c08457", maxZoom=10, bounds=bounds_of(APPIA_KS,.4),
         points=pts_of(APPIA_KS,"#c08457"),
         routes=[{"n":"部丢利 → 亚比乌市 → 三馆 → 罗马（徒28:13-16）","c":"#c08457","path":path_of(APPIA_KS)}])
+
+    add("spirit", color="#67e8f9", maxZoom=6, bounds=[[30,10],[43,38]],
+        points=pts_of(["jerusalem","samaria","caesarea","antioch","philippi","ephesus","rome"],"#67e8f9"),
+        routes=[{"n":"圣灵与见证扩展（徒1:8）","c":"#67e8f9","path":path_of(["jerusalem","samaria","caesarea","antioch","ephesus","rome"])}])
+    add("pray", color="#c4a0ff", maxZoom=6, bounds=[[30.5,12],[43,36]],
+        points=pts_of(["jerusalem","joppa","caesarea","antioch","philippi","troas","tyre","rome"],"#c4a0ff"),
+        routes=[])
+    add("persecute", color="#fb7185", maxZoom=6, bounds=[[30.5,12],[43,38]],
+        points=pts_of(["jerusalem","damascus","lystra","philippi","ephesus","caesarea","rome"],"#fb7185"),
+        routes=[{"n":"逼迫所推开的路线","c":"#fb7185","path":path_of(["jerusalem","damascus","lystra","philippi","ephesus","caesarea","rome"])}])
+    add("churches", color="#f5b942", maxZoom=6, bounds=[[30.5,10],[43,38]],
+        points=pts_of(["jerusalem","antioch","paphos","lystra","philippi","thessalonica","corinth","ephesus","rome"],"#f5b942"),
+        routes=[])
     # enhanced numbered journeys reuse same mid j1/j2/j3 (cfg already in all_cfgs)
     return cfgs
 
@@ -314,6 +327,36 @@ THEME = {
     "亚比乌市（Forum Appii）与三馆（Tres Tabernae）是亚比亚大道（Via Appia）上的驿站。罗马的弟兄远道来迎，保罗「感谢神，放心壮胆」。",
     "他以囚犯身份进首都，却能「自己租的房子」接待来访，放胆传神国的道——地极不是地图的终点，是见证的新起点。",
  ], True),
+
+ "spirit":("圣灵所到之处：从耶路撒冷到罗马", lambda: numbered_schematic("圣灵与见证的轨迹",[
+    ("耶路撒冷","jer","2:1-4"),("撒马利亚","city","8:14-17"),("凯撒利亚","port","10:44"),
+    ("安提阿","city","13:2"),("腓立比","city","16:6-10"),("以弗所","city","19:6"),("罗马","rome","28:31")
+ ],"#67e8f9"), [
+    "路加用地点写下圣灵的轨迹：浇灌、跨越边界、差派、引导、建立教会，直到锁链中的罗马。",
+    "这不是宗教热情的地图，是升天之主用圣灵推进「地极」应许的路线。",
+ ], True),
+ "pray":("祷告发生的地方", lambda: numbered_schematic("行传中的祷告",[
+    ("楼上同心","jer","1:14"),("圣殿定时","jer","3:1"),("约帕房顶","port","10:9"),
+    ("安提阿禁食","city","13:2-3"),("腓立比监牢","city","16:25"),("推罗岸边","port","21:5")
+ ],"#c4a0ff"), [
+    "祷告发生在楼房、圣殿、房顶、禁食的教会、监牢和海岸——地点在变，教会抓住应许的方式不变。",
+    "受逼迫后他们求「放胆」，不先求环境改变（徒4:29）。",
+ ], True),
+ "persecute":("逼迫与见证：从公会到罗马", lambda: numbered_schematic("受苦如何推开福音",[
+    ("公会鞭打","jer","5:40-41"),("司提反","jer","7"),("大马士革路","event","9:1-8"),
+    ("路司得石头","city","14:19"),("腓立比棍打","city","16:22-34"),("以弗所暴动","city","19"),("罗马锁链","rome","28")
+ ],"#fb7185"), [
+    "逼迫从耶路撒冷开始，却把福音推向撒马利亚、外邦和地极。受苦不是失败，是见证的道路。",
+    "主对亚拿尼亚说，保罗「要为我的名受许多的苦」（徒9:16）——这句话贯穿全书后半。",
+ ], True),
+ "churches":("行传中建立的教会（示意）", lambda: numbered_schematic("从母会到地极的教会",[
+    ("耶路撒冷","jer","2"),("安提阿","city","11,13"),("路司得","city","14,16"),
+    ("腓立比","city","16"),("帖撒罗尼迦","city","17"),("哥林多","city","18"),("以弗所","city","19"),("罗马","rome","28")
+ ],"#f5b942"), [
+    "母会在耶路撒冷，差派的中心转到安提阿，欧洲的第一处教会在腓立比，亚细亚的枢纽在以弗所，终点尚未封闭的是罗马。",
+    "这些名字几乎都可以在保罗书信里再遇见——行传是书信的现场。",
+ ], True),
+
 }
 
 # numbered replacements for existing journey mids

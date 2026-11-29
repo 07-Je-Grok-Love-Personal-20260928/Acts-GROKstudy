@@ -1,0 +1,30 @@
+{
+"refs": 1612,
+"unique_refs": 721,
+"pages": {
+"index.html": 3,
+"bible.html": 113,
+"intro.html": 58,
+"history.html": 16,
+"culture.html": 28,
+"jerusalem.html": 163,
+"samaria.html": 109,
+"missions.html": 162,
+"rome.html": 192,
+"threads.html": 28,
+"doctrine.html": 66,
+"creeds.html": 56,
+"memory.html": 28,
+"sources.html": 0
+},
+"needed": 1288,
+"embedded": 1286,
+"missing": [],
+"omitted_in_rcuv": [
+"ACT.8.37",
+"ACT.15.34"
+],
+"chapters_with_headings": 59,
+"books": 38,
+"kb": 159
+}

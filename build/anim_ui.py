@@ -160,12 +160,64 @@ def timeline_play(items):
     return _box("tlplay","时间线回放","an-tlplay",svg,
                 "播放时沿时间轴向右移动。详细条目与罗马官员对照见本页下方列表。")
 
+def spirit_flow():
+    steps=[("浇灌","徒2","五旬节"),("跨越","徒8–10","撒马利亚·哥尼流"),("差派","徒13","安提阿"),("引导","徒16","马其顿"),("建立","徒20","长老"),("地极","徒28","罗马")]
+    n=len(steps); w=720; gap=w/n
+    nodes=""
+    for i,(lab,ref,d) in enumerate(steps):
+        x=50+i*gap; at=i/max(1,n-1)
+        nodes += '<g class="sn" data-at="%.2f">' % at
+        nodes += f'<circle cx="{x:.1f}" cy="90" r="26" fill="none" stroke="#67e8f9" stroke-width="3" class="draw"/>'
+        nodes += f'<text x="{x:.1f}" y="94" text-anchor="middle" fill="#ffd36b" font-size="14" font-weight="700">{i+1}</text>'
+        nodes += f'<text x="{x:.1f}" y="140" text-anchor="middle" fill="#e8ecf6" font-size="13">{lab}</text>'
+        nodes += f'<text x="{x:.1f}" y="158" text-anchor="middle" fill="#9ab" font-size="11">{ref}</text></g>'
+        if i<n-1:
+            x2=x+gap
+            nodes += f'<line class="draw-ray" x1="{x+28:.1f}" y1="90" x2="{x2-28:.1f}" y2="90" stroke="#4fb3ff" stroke-width="2"/>'
+    svg = f'<svg class="cmo anim-svg" viewBox="0 0 {w} 180" role="img" aria-label="圣灵轨迹"><rect width="{w}" height="180" fill="#152445"/><text x="16" y="26" fill="#67e8f9" font-size="15" font-weight="700">圣灵的轨迹：浇灌 → 地极</text>{nodes}</svg>'
+    return _box("spiritflow","圣灵的轨迹","an-spirit",svg,"播放时按次序亮起：圣灵所作的是一条使命线，不是一条情绪线。")
+
+def offices_flow():
+    boxes=[(80,70,"使徒","徒1:22"),(280,70,"执事","徒6:3-4"),(480,70,"长老","徒20:28"),(280,150,"会众","徒6:5；14:23")]
+    nodes=""
+    for i,(x,y,lab,ref) in enumerate(boxes):
+        at=i/3
+        nodes += '<g class="sn" data-at="%.2f">' % at
+        nodes += f'<rect x="{x-70}" y="{y-28}" width="140" height="52" rx="12" fill="#1c3358" stroke="#f5b942" stroke-width="2"/>'
+        nodes += f'<text x="{x}" y="{y-6}" text-anchor="middle" fill="#ffd36b" font-size="14" font-weight="700">{lab}</text>'
+        nodes += f'<text x="{x}" y="{y+14}" text-anchor="middle" fill="#cde" font-size="10">{ref}</text></g>'
+    svg = ('<svg class="cmo anim-svg" viewBox="0 0 600 200" role="img" aria-label="教会职分">'
+           '<rect width="600" height="200" fill="#152445"/>'
+           '<text x="16" y="24" fill="#ffd36b" font-size="15" font-weight="700">教会职分：权柄服务于圣道</text>'
+           '<path class="draw" d="M150,70 L210,70" stroke="#4fb3ff" stroke-width="2" fill="none"/>'
+           '<path class="draw" d="M350,70 L410,70" stroke="#4fb3ff" stroke-width="2" fill="none"/>'
+           '<path class="draw" d="M280,98 L280,122" stroke="#4fb3ff" stroke-width="2" fill="none"/>'
+           + nodes + '</svg>')
+    return _box("offices","教会职分","an-offices",svg,"使徒、执事、长老都服务于圣道与牧养，而不是彼此取代。")
+
+def bridge_flow():
+    rows=[("48–49","加拉太书","第一次旅行后"),("50–52","帖前·帖后","哥林多"),("54–57","林前林后·罗马书","以弗所／哥林多"),("60–62","监狱书信","罗马软禁")]
+    nodes=""
+    for i,(y,lab,d) in enumerate(rows):
+        x=70+i*160; at=i/3.0
+        nodes += '<g class="sn" data-at="%.2f">' % at
+        nodes += f'<rect class="gbar" x="{x}" y="70" width="130" height="36" rx="8" fill="#f5b942"/>'
+        nodes += f'<text x="{x+65}" y="92" text-anchor="middle" fill="#1a1300" font-size="12" font-weight="700">{lab}</text>'
+        nodes += f'<text x="{x+65}" y="128" text-anchor="middle" fill="#e8ecf6" font-size="11">{y}</text>'
+        nodes += f'<text x="{x+65}" y="146" text-anchor="middle" fill="#9ab" font-size="11">{d}</text></g>'
+    svg = f'<svg class="cmo anim-svg" viewBox="0 0 720 170" role="img" aria-label="行传与书信"><rect width="720" height="170" fill="#152445"/><text x="16" y="24" fill="#ffd36b" font-size="15" font-weight="700">行传 → 书信：同一现场</text>{nodes}</svg>'
+    return _box("bridge","行传到书信的桥梁","an-bridge",svg,"书信写在行传的时间线上：逼迫、外邦人、捐项与锁链都是同一个故事。")
+
+
 REGISTRY={
     "growth": growth_chart,
     "pentecost": pentecost_spread,
     "council": council_flow,
     "trials": trials_flow,
     "storm": storm_seq,
+    "spiritflow": spirit_flow,
+    "offices": offices_flow,
+    "bridge": bridge_flow,
 }
 
 def render_anim(aid, **kw):

@@ -31,9 +31,9 @@ def chapter(c):
     if c.get("speech"):
         bits.append('<h3 id="'+i+'-sp">🎤 讲章剖析</h3><div class="card glass speech">'+md_rich(c["speech"])+'</div>')
     extras="".join(bits)
-    return f'''<section class="ep" id="{i}" style="--gc:{col}">
+    return f'''<section class="ep" id="{i}" style="--gc:{col}" data-bk="ACT">
 <h2 id="{i}-t" class="ep-h" data-toc="第 {c["no"]} 章 · {c["t"]}"><span class="ei">{c["ic"]}</span>第 {c["no"]} 章 · {c["t"]} <small>{c["ref"]} · {sname}</small></h2>
-<div class="ep-banner glass reveal"><div class="kwbox"><span class="kwl">钥字</span><span class="kw">{c["kw"]}</span></div><p class="core">💎 {md(c["core"])}</p>{verse_card(c["kv"])}</div>
+<div class="ep-banner glass reveal"><div class="kwbox"><span class="kwl">钥字</span><span class="kw">{c["kw"]}</span></div><p class="core">💎 {md(c["core"])}</p>{("<p class=\"thread\">🤝 基督 / 圣约：%s</p>"%md(c["thread"])) if c.get("thread") else ""}{verse_card(c["kv"])}</div>
 <div class="facts">{fx}</div>
 {chapter_pair(c)}
 {extras}

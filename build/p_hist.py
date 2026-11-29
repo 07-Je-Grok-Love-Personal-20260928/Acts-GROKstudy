@@ -55,7 +55,7 @@ def build():
     b.append('<h2 id="h2">三、故事线：16 个场景</h2>'+story())
     lg='<button class="lb on" data-l="j0" style="--c:#2dd4bf">早期扩展（徒1–12）</button>'+"".join(f'<button class="lb on" data-l="{j}" style="--c:{c}">{n}</button>' for j,n,c,_ in JOURNEYS)
     sch=f'<div class="maptools">{lg}<button type="button" class="lb play" id="playroutes">▶ 播放示意路线</button></div><p class="maphint">👉 手机上可左右滑动示意图</p><div class="mapscroll" id="bigmap">{actsmap(INFO)}</div><div id="cityinfo" class="cityinfo" aria-live="polite">点按示意图上的城市，查看使徒行传中发生在那里的事。</div>'
-    hist=("<p>"+md("左侧／上方是 Natural Earth 公有领域底图（离线可用），路线为示意线。右侧／下方是可缩放的在线实景图，可在 OpenStreetMap、CARTO、Esri 卫星／地形／街道、OpenTopoMap 等来源间切换；某一源失败会自动改换下一个。更完整的行省、大道、海路、城市考古、犹太离散与希腊罗马宗教，见")+
+    hist=("<p>"+md("上图左侧／上方为离线示意图，右侧／下方为可缩放实景图（可切换底图）。更完整的行省、大道、海路与城市考古，见")+
           '<a href="culture.html">地理·历史·文化</a>。</p>')
     b.append(f'<h2 id="h3">四、地图：从耶路撒冷到罗马</h2>'+mappair("overview","从耶路撒冷到罗马",sch,hist,play=True,caption="Natural Earth 底图（公有领域，离线可用）。点图例可开关路线；彩色圆点沿路线移动。"))
     b.append(callout("mem","记四条线的颜色","青绿＝早期扩展（徒1–12）；金＝第一次旅行；蓝＝第二次（入欧洲）；绿＝第三次（以弗所）；玫红＝被押往罗马。终点不是帝国归信，而是道已到达「地极」。"))
