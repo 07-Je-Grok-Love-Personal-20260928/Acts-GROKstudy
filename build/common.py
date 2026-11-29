@@ -3,7 +3,7 @@ import json, re, html as H
 from rcuv import verses
 import vref
 CCI = "/workspace/cci"
-VER = "v4.0.0"; DATE = "2026-11-29"; ASSET_V = "20261129c"
+VER = "v4.1.0"; DATE = "2026-11-29"; ASSET_V = "20261129d"
 def strip(t): return re.sub(r'\^\d+', '', t)
 _c = json.load(open(f"{CCI}/creeds.json")); _h = json.load(open(f"{CCI}/heidelberg.json"))
 _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json"))
@@ -106,7 +106,7 @@ def callout(kind, title, body, hid=None):
 
 NAV = [("index.html","🏠","首页总览"),("bible.html","📜","整本圣经·圣约"),("intro.html","🧭","导论·结构"),("history.html","🗺️","时间·故事·地图"),
        ("culture.html","🏺","地理·历史·文化"),
-       ("jerusalem.html","🔥","耶路撒冷 1–7"),("samaria.html","🌊","犹太撒玛利亚 8–12"),("missions.html","⛵","宣教旅行 13–19"),("rome.html","⛓️","往罗马 20–28"),
+       ("jerusalem.html","🔥","耶路撒冷 1–7"),("samaria.html","🌊","犹太撒马利亚 8–12"),("missions.html","⛵","宣教旅行 13–19"),("rome.html","⛓️","往罗马 20–28"),
        ("threads.html","🧵","主线·专题"),("doctrine.html","📘","改革宗专题"),("creeds.html","✝️","三大信经"),("memory.html","🧠","记忆·自测"),("sources.html","🔖","来源·校验")]
 
 SITE = [
@@ -194,7 +194,7 @@ def toc_from(body):
         out=[]
         for i,n in enumerate(nodes,1):
             if level==1:
-                num=cn_num(i); pref=str(i)
+                num=cn_num(i)+"、"; pref=str(i)
             else:
                 num=f"{prefix}.{i}"; pref=num
             kids=render(n["ch"], level+1, pref) if n["ch"] else ""
@@ -291,7 +291,7 @@ def page(fn, title, sub, body, hero_cls="", extra_head="", maps=False):
 <link rel="stylesheet" href="assets/style.css?v={ASSET_V}">{extra_head}</head><body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div><div id="prog"></div>
 <header class="top"><button id="tocbtn" class="ib" aria-label="目录" title="显示/隐藏目录 (T)">☰</button><a class="brand" href="index.html">🔥 使徒行传<b>深读</b></a>
-<nav class="mainnav">{nav}</nav><button id="navbtn" class="ib" aria-label="页面菜单">▦</button><button type="button" id="barbtn" class="ib" aria-label="显示或隐藏横栏目录" title="横栏目录">☰̅</button></header>
+<nav class="mainnav">{nav}</nav><button id="navbtn" class="ib" aria-label="页面菜单" title="页面菜单">▦</button><button type="button" id="barbtn" class="ib" aria-label="显示或隐藏横栏目录" title="横栏目录">☰̅</button></header>
 <div class="navdrop" id="navdrop">{nav}</div>{tocbar(body)}
 <div id="tocwrap"><aside id="toc" aria-label="目录"><div class="toc-h"><b>📑 目录</b>
 <div class="toc-tools"><button type="button" class="btn ghost sm" id="toc-ex" title="展开全部">全部展开</button>

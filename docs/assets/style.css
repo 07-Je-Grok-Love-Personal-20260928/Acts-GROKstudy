@@ -1,8 +1,8 @@
-/* 使徒行传深读 GROKstudy v4.0.0 */
-:root{--tocw:300px;--toc-min:220px;--toc-max:640px;--bg:#0a1020;--bg2:#121a33;--fg:#e8ecf6;--mut:#a5b0c8;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.10);
+/* 使徒行传深读 GROKstudy v4.1.0 */
+:root{--tocw:300px;--toc-min:220px;--toc-max:640px;--bg:#0b0f14;--bg2:#161b22;--fg:#e7e9ea;--mut:#8b98a5;--line:rgba(231,233,234,.12);--glass:rgba(255,255,255,.05);--glass2:rgba(255,255,255,.09);
 --gold:#f5b942;--coral:#ff6b6b;--cov:#b794ff;--term:#2dd4bf;--blue:#5aa9ff;--green:#3fd39a;--sh:0 6px 22px rgba(0,0,0,.22);--r:18px;--hh:58px;
 --f:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Micro Hei",system-ui,sans-serif;--fs:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,serif}
-[data-theme=light]{--bg:#f4f1ea;--bg2:#fffdf8;--fg:#1d2433;--mut:#5b6478;--line:rgba(20,30,60,.12);--glass:rgba(255,255,255,.86);--glass2:rgba(255,255,255,.95);--gold:#b7791f;--coral:#d64545;--cov:#7c4dff;--term:#0f8b7e;--blue:#1f6fd1;--green:#18885a;--sh:0 6px 18px rgba(40,40,80,.10)}
+[data-theme=light]{--bg:#f0f2f5;--bg2:#ffffff;--fg:#1c1e21;--mut:#65676b;--line:rgba(0,0,0,.10);--glass:rgba(255,255,255,.92);--glass2:#ffffff;--gold:#b7791f;--coral:#d64545;--cov:#7c4dff;--term:#0f8b7e;--blue:#1877f2;--green:#18885a;--sh:0 6px 18px rgba(0,0,0,.08)}
 [data-theme=dusk]{--bg:#0e1524;--bg2:#172033;--fg:#e7eefb;--mut:#9aa8c2;--line:rgba(160,190,255,.14);--glass:rgba(80,110,180,.10);--glass2:rgba(80,110,180,.18);--gold:#f0c14b;--coral:#ff7a8a;--cov:#c4a0ff;--term:#5eead4;--blue:#7eb6ff;--green:#4ade80;--sh:0 8px 26px rgba(4,10,24,.4)}
 [data-theme=mist]{--bg:#eef4f1;--bg2:#f7fbf8;--fg:#1c2a27;--mut:#4d625c;--line:rgba(20,60,50,.12);--glass:rgba(255,255,255,.78);--glass2:rgba(255,255,255,.92);--gold:#a16207;--coral:#c2415a;--cov:#6d28d9;--term:#0f766e;--blue:#1d4ed8;--green:#047857;--sh:0 6px 18px rgba(20,50,40,.10)}
 [data-theme=dusk] .bg{background:radial-gradient(1200px 600px at 10% -10%,rgba(70,120,255,.26),transparent 60%),radial-gradient(900px 600px at 110% 20%,rgba(94,234,212,.10),transparent 60%),var(--bg)}
@@ -121,10 +121,10 @@ a.fstep:hover{border-color:var(--gold);text-decoration:none;transform:translateY
 .mmap .city circle{fill:#fff;stroke:#111;stroke-width:2}.mmap .city.from circle{fill:#ffd36b}.mmap .city.to circle{fill:#ff8fa3}
 .mmap text,.gmap text{fill:#fff;paint-order:stroke;stroke:#08101f;stroke-width:4px;stroke-linejoin:round;font-weight:700;font-family:var(--f)}
 .outline{columns:2 300px;column-gap:24px;padding-left:1.2em}.outline li{break-inside:avoid;margin-bottom:4px}
-.sbar{display:flex;border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line);min-height:54px}
-.seg{min-width:0;padding:6px 6px;font-size:12px;line-height:1.3;background:color-mix(in srgb,var(--gc) calc(18% + var(--k,0)*1%),transparent);border-right:1px solid var(--line);overflow:hidden}
-.seg:nth-child(even){background:color-mix(in srgb,var(--gc) 34%,transparent)}.seg b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.seg span{display:block;color:var(--mut);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-@media (max-width:640px){.sbar{display:none}}
+.sbar{display:flex;flex-wrap:wrap;border-radius:12px;overflow:visible;margin:10px 0;border:1px solid var(--line);min-height:0}
+.seg{flex:1 1 148px;min-width:148px;padding:8px 10px;font-size:12px;line-height:1.45;background:color-mix(in srgb,var(--gc) calc(18% + var(--k,0)*1%),transparent);border-right:1px solid var(--line);overflow:visible}
+.seg:nth-child(even){background:color-mix(in srgb,var(--gc) 34%,transparent)}.seg b{display:block;white-space:normal;overflow:visible;font-weight:800}.seg span{display:block;color:var(--mut);white-space:normal;overflow:visible}
+@media (max-width:640px){.sbar{display:flex}}
 .angs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:12px 0}
 .ang{padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);font-size:15px}.ang b{color:var(--gc)}
 .bt{border-left:4px solid var(--blue)}.ct{border-left:4px solid var(--cov)}
@@ -340,7 +340,7 @@ a.st{color:inherit;text-decoration:none;display:block}a.st:hover{transform:trans
 .toc-row a.t3{color:var(--mut);font-size:13px}
 .toc-row a:hover{background:var(--glass2);text-decoration:none;color:var(--fg)}
 .toc-row a.act,.toc-row a.on{background:linear-gradient(90deg,rgba(245,185,66,.22),transparent);color:var(--fg);box-shadow:inset 3px 0 0 var(--gold)}
-.tn{display:inline-grid;place-items:center;min-width:1.4em;height:1.4em;margin-right:6px;padding:0 4px;border-radius:6px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold);font-weight:800;font-size:12px;line-height:1.4;vertical-align:2px}
+.tn{display:inline-grid;place-items:center;min-width:1.8em;height:1.4em;margin-right:6px;padding:0 5px;border-radius:6px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold);font-weight:800;font-size:12px;line-height:1.4;vertical-align:2px}
 .tw{flex:none;width:22px;height:22px;margin-top:3px;border:0;background:transparent;color:var(--gold);cursor:pointer;border-radius:6px;padding:0;display:grid;place-items:center;line-height:1}
 .tw::before{content:"▾";font-size:11px;display:block;transform-origin:50% 45%;transition:transform .18s ease}
 .tw[aria-expanded="false"]::before{transform:rotate(-90deg)}
@@ -459,6 +459,17 @@ html.bar-on .tocbar{display:flex}
 .qab{display:inline-grid;place-items:center;min-width:1.4em;height:1.4em;padding:0 5px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.04em;vertical-align:middle;margin-right:6px}
 .qab.q{background:color-mix(in srgb,var(--blue) 28%,transparent);color:var(--blue)}
 .qab.a{background:color-mix(in srgb,var(--green) 28%,transparent);color:var(--green)}
+
+/* Q / A badges — visible on every p.q / p.a */
+p.q,p.a{position:relative}
+p.q>.qab,p.a>.qab{margin-right:8px}
+p.q:not(:has(.qab))::before,p.a:not(:has(.qab))::before{
+  display:inline-grid;place-items:center;min-width:1.4em;height:1.4em;padding:0 5px;border-radius:6px;
+  font-size:11px;font-weight:800;letter-spacing:.04em;vertical-align:middle;margin-right:8px;line-height:1.4
+}
+p.q:not(:has(.qab))::before{content:"Q";background:color-mix(in srgb,var(--blue) 28%,transparent);color:var(--blue)}
+p.a:not(:has(.qab))::before{content:"A";background:color-mix(in srgb,var(--green) 28%,transparent);color:var(--green)}
+
 
 /* livelier but still easy on the eyes */
 h2{letter-spacing:.01em}
