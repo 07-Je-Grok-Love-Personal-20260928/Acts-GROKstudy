@@ -7,7 +7,30 @@
   "hdr": [],
   "errs": [],
   "title": "整本圣经与圣约 · 使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 5,
+    "all": 6,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-bible",
+    "tabs": 5,
+    "h": 192,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "390x844/creeds.html": {
   "sw": 390,
@@ -17,7 +40,30 @@
   "hdr": [],
   "errs": [],
   "title": "三大普世信经 · 使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 6,
+    "all": 7,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-creeds",
+    "tabs": 5,
+    "h": 247,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "390x844/culture.html": {
   "sw": 390,
@@ -27,7 +73,30 @@
   "hdr": [],
   "errs": [],
   "title": "地理 · 历史 · 文化 · 使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 12,
+    "all": 13,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-places",
+    "tabs": 5,
+    "h": 277,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "390x844/doctrine.html": {
   "sw": 390,
@@ -37,7 +106,30 @@
   "hdr": [],
   "errs": [],
   "title": "改革宗专题 · 使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 13,
+    "all": 14,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-doctrine",
+    "tabs": 5,
+    "h": 192,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "390x844/history.html": {
   "sw": 390,
@@ -47,7 +139,30 @@
   "hdr": [],
   "errs": [],
   "title": "时间 · 故事 · 地图 · 使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 7,
+    "all": 8,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-history",
+    "tabs": 5,
+    "h": 247,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "390x844/index.html": {
   "sw": 390,
@@ -57,7 +172,30 @@
   "hdr": [],
   "errs": [],
   "title": "使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 5,
+    "all": 6,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-acts28",
+    "tabs": 5,
+    "h": 368,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 28
+   }
+  ]
  },
  "390x844/intro.html": {
   "sw": 390,
@@ -67,7 +205,41 @@
   "hdr": [],
   "errs": [],
   "title": "导论 · 结构 · 使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 8,
+    "all": 9,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-intro",
+    "tabs": 5,
+    "h": 247,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 15
+   },
+   {
+    "id": "mmap-speeches",
+    "tabs": 5,
+    "h": 192,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "390x844/jerusalem.html": {
   "sw": 390,
@@ -77,7 +249,30 @@
   "hdr": [],
   "errs": [],
   "title": "耶路撒冷 · 1–7 章 · 使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 8,
+    "all": 9,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-jerusalem",
+    "tabs": 5,
+    "h": 203,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 7
+   }
+  ]
  },
  "390x844/memory.html": {
   "sw": 390,
@@ -87,7 +282,30 @@
   "hdr": [],
   "errs": [],
   "title": "记忆 · 自测 · 使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 7,
+    "all": 8,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-memory",
+    "tabs": 5,
+    "h": 357,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 28
+   }
+  ]
  },
  "390x844/missions.html": {
   "sw": 390,
@@ -97,7 +315,41 @@
   "hdr": [],
   "errs": [],
   "title": "宣教旅行 · 13–19 章 · 使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 9,
+    "all": 10,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-missions",
+    "tabs": 5,
+    "h": 203,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 7
+   },
+   {
+    "id": "mmap-journeys",
+    "tabs": 5,
+    "h": 247,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "390x844/rome.html": {
   "sw": 390,
@@ -107,7 +359,30 @@
   "hdr": [],
   "errs": [],
   "title": "往罗马 · 20–28 章 · 使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 10,
+    "all": 11,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-rome",
+    "tabs": 5,
+    "h": 203,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 9
+   }
+  ]
  },
  "390x844/samaria.html": {
   "sw": 390,
@@ -117,7 +392,30 @@
   "hdr": [],
   "errs": [],
   "title": "犹太 · 撒马利亚 · 8–12 章 · 使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 6,
+    "all": 7,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-samaria",
+    "tabs": 5,
+    "h": 148,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 5
+   }
+  ]
  },
  "390x844/sources.html": {
   "sw": 390,
@@ -127,7 +425,30 @@
   "hdr": [],
   "errs": [],
   "title": "来源 · 校验 · 使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 4,
+    "all": 5,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-sources",
+    "tabs": 5,
+    "h": 177,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 10
+   }
+  ]
  },
  "390x844/threads.html": {
   "sw": 390,
@@ -137,7 +458,41 @@
   "hdr": [],
   "errs": [],
   "title": "主线 · 专题 · 使徒行传深读 GROKstudy",
-  "view": "phone"
+  "view": "phone",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 10,
+    "all": 11,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-threads",
+    "tabs": 5,
+    "h": 177,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 9
+   },
+   {
+    "id": "mmap-people",
+    "tabs": 5,
+    "h": 247,
+    "vh": 844,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "844x390/bible.html": {
   "sw": 844,
@@ -147,7 +502,30 @@
   "hdr": [],
   "errs": [],
   "title": "整本圣经与圣约 · 使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 5,
+    "all": 6,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-bible",
+    "tabs": 5,
+    "h": 189,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "844x390/creeds.html": {
   "sw": 844,
@@ -157,7 +535,30 @@
   "hdr": [],
   "errs": [],
   "title": "三大普世信经 · 使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 6,
+    "all": 7,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-creeds",
+    "tabs": 5,
+    "h": 189,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "844x390/culture.html": {
   "sw": 844,
@@ -167,7 +568,30 @@
   "hdr": [],
   "errs": [],
   "title": "地理 · 历史 · 文化 · 使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 12,
+    "all": 13,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-places",
+    "tabs": 5,
+    "h": 189,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "844x390/doctrine.html": {
   "sw": 844,
@@ -177,7 +601,30 @@
   "hdr": [],
   "errs": [],
   "title": "改革宗专题 · 使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 13,
+    "all": 14,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-doctrine",
+    "tabs": 5,
+    "h": 189,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "844x390/history.html": {
   "sw": 844,
@@ -187,7 +634,30 @@
   "hdr": [],
   "errs": [],
   "title": "时间 · 故事 · 地图 · 使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 7,
+    "all": 8,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-history",
+    "tabs": 5,
+    "h": 189,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "844x390/index.html": {
   "sw": 844,
@@ -197,7 +667,30 @@
   "hdr": [],
   "errs": [],
   "title": "使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 5,
+    "all": 6,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-acts28",
+    "tabs": 5,
+    "h": 308,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": false,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 28
+   }
+  ]
  },
  "844x390/intro.html": {
   "sw": 844,
@@ -207,7 +700,41 @@
   "hdr": [],
   "errs": [],
   "title": "导论 · 结构 · 使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 8,
+    "all": 9,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-intro",
+    "tabs": 5,
+    "h": 189,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 15
+   },
+   {
+    "id": "mmap-speeches",
+    "tabs": 5,
+    "h": 189,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "844x390/jerusalem.html": {
   "sw": 844,
@@ -217,7 +744,30 @@
   "hdr": [],
   "errs": [],
   "title": "耶路撒冷 · 1–7 章 · 使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 8,
+    "all": 9,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-jerusalem",
+    "tabs": 5,
+    "h": 130,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 7
+   }
+  ]
  },
  "844x390/memory.html": {
   "sw": 844,
@@ -227,7 +777,30 @@
   "hdr": [],
   "errs": [],
   "title": "记忆 · 自测 · 使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 7,
+    "all": 8,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-memory",
+    "tabs": 5,
+    "h": 308,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": false,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 28
+   }
+  ]
  },
  "844x390/missions.html": {
   "sw": 844,
@@ -237,7 +810,41 @@
   "hdr": [],
   "errs": [],
   "title": "宣教旅行 · 13–19 章 · 使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 9,
+    "all": 10,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-missions",
+    "tabs": 5,
+    "h": 130,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 7
+   },
+   {
+    "id": "mmap-journeys",
+    "tabs": 5,
+    "h": 189,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "844x390/rome.html": {
   "sw": 844,
@@ -247,7 +854,30 @@
   "hdr": [],
   "errs": [],
   "title": "往罗马 · 20–28 章 · 使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 10,
+    "all": 11,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-rome",
+    "tabs": 5,
+    "h": 130,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 9
+   }
+  ]
  },
  "844x390/samaria.html": {
   "sw": 844,
@@ -257,7 +887,30 @@
   "hdr": [],
   "errs": [],
   "title": "犹太 · 撒马利亚 · 8–12 章 · 使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 6,
+    "all": 7,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-samaria",
+    "tabs": 5,
+    "h": 130,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 5
+   }
+  ]
  },
  "844x390/sources.html": {
   "sw": 844,
@@ -267,7 +920,30 @@
   "hdr": [],
   "errs": [],
   "title": "来源 · 校验 · 使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 4,
+    "all": 5,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-sources",
+    "tabs": 5,
+    "h": 189,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 10
+   }
+  ]
  },
  "844x390/threads.html": {
   "sw": 844,
@@ -277,7 +953,41 @@
   "hdr": [],
   "errs": [],
   "title": "主线 · 专题 · 使徒行传深读 GROKstudy",
-  "view": "phone-land"
+  "view": "phone-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 10,
+    "all": 11,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-threads",
+    "tabs": 5,
+    "h": 130,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 9
+   },
+   {
+    "id": "mmap-people",
+    "tabs": 5,
+    "h": 189,
+    "vh": 390,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "768x1024/bible.html": {
   "sw": 768,
@@ -287,7 +997,30 @@
   "hdr": [],
   "errs": [],
   "title": "整本圣经与圣约 · 使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 5,
+    "all": 6,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-bible",
+    "tabs": 5,
+    "h": 189,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "768x1024/creeds.html": {
   "sw": 768,
@@ -297,7 +1030,30 @@
   "hdr": [],
   "errs": [],
   "title": "三大普世信经 · 使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 6,
+    "all": 7,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-creeds",
+    "tabs": 5,
+    "h": 189,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "768x1024/culture.html": {
   "sw": 768,
@@ -307,7 +1063,30 @@
   "hdr": [],
   "errs": [],
   "title": "地理 · 历史 · 文化 · 使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 12,
+    "all": 13,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-places",
+    "tabs": 5,
+    "h": 189,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "768x1024/doctrine.html": {
   "sw": 768,
@@ -317,7 +1096,30 @@
   "hdr": [],
   "errs": [],
   "title": "改革宗专题 · 使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 13,
+    "all": 14,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-doctrine",
+    "tabs": 5,
+    "h": 189,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "768x1024/history.html": {
   "sw": 768,
@@ -327,7 +1129,30 @@
   "hdr": [],
   "errs": [],
   "title": "时间 · 故事 · 地图 · 使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 7,
+    "all": 8,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-history",
+    "tabs": 5,
+    "h": 189,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "768x1024/index.html": {
   "sw": 768,
@@ -337,7 +1162,30 @@
   "hdr": [],
   "errs": [],
   "title": "使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 5,
+    "all": 6,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-acts28",
+    "tabs": 5,
+    "h": 308,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 28
+   }
+  ]
  },
  "768x1024/intro.html": {
   "sw": 768,
@@ -347,7 +1195,41 @@
   "hdr": [],
   "errs": [],
   "title": "导论 · 结构 · 使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 8,
+    "all": 9,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-intro",
+    "tabs": 5,
+    "h": 189,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 15
+   },
+   {
+    "id": "mmap-speeches",
+    "tabs": 5,
+    "h": 189,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "768x1024/jerusalem.html": {
   "sw": 768,
@@ -357,7 +1239,30 @@
   "hdr": [],
   "errs": [],
   "title": "耶路撒冷 · 1–7 章 · 使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 8,
+    "all": 9,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-jerusalem",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 7
+   }
+  ]
  },
  "768x1024/memory.html": {
   "sw": 768,
@@ -367,7 +1272,30 @@
   "hdr": [],
   "errs": [],
   "title": "记忆 · 自测 · 使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 7,
+    "all": 8,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-memory",
+    "tabs": 5,
+    "h": 308,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 28
+   }
+  ]
  },
  "768x1024/missions.html": {
   "sw": 768,
@@ -377,7 +1305,41 @@
   "hdr": [],
   "errs": [],
   "title": "宣教旅行 · 13–19 章 · 使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 9,
+    "all": 10,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-missions",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 7
+   },
+   {
+    "id": "mmap-journeys",
+    "tabs": 5,
+    "h": 189,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "768x1024/rome.html": {
   "sw": 768,
@@ -387,7 +1349,30 @@
   "hdr": [],
   "errs": [],
   "title": "往罗马 · 20–28 章 · 使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 10,
+    "all": 11,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-rome",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 9
+   }
+  ]
  },
  "768x1024/samaria.html": {
   "sw": 768,
@@ -397,7 +1382,30 @@
   "hdr": [],
   "errs": [],
   "title": "犹太 · 撒马利亚 · 8–12 章 · 使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 6,
+    "all": 7,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-samaria",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 5
+   }
+  ]
  },
  "768x1024/sources.html": {
   "sw": 768,
@@ -407,7 +1415,30 @@
   "hdr": [],
   "errs": [],
   "title": "来源 · 校验 · 使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 4,
+    "all": 5,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-sources",
+    "tabs": 5,
+    "h": 189,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 10
+   }
+  ]
  },
  "768x1024/threads.html": {
   "sw": 768,
@@ -417,7 +1448,41 @@
   "hdr": [],
   "errs": [],
   "title": "主线 · 专题 · 使徒行传深读 GROKstudy",
-  "view": "tablet"
+  "view": "tablet",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 10,
+    "all": 11,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-threads",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 9
+   },
+   {
+    "id": "mmap-people",
+    "tabs": 5,
+    "h": 189,
+    "vh": 1024,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1024x768/bible.html": {
   "sw": 1024,
@@ -427,7 +1492,30 @@
   "hdr": [],
   "errs": [],
   "title": "整本圣经与圣约 · 使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 5,
+    "all": 6,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-bible",
+    "tabs": 5,
+    "h": 130,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "1024x768/creeds.html": {
   "sw": 1024,
@@ -437,7 +1525,30 @@
   "hdr": [],
   "errs": [],
   "title": "三大普世信经 · 使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 6,
+    "all": 7,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-creeds",
+    "tabs": 5,
+    "h": 189,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1024x768/culture.html": {
   "sw": 1024,
@@ -447,7 +1558,30 @@
   "hdr": [],
   "errs": [],
   "title": "地理 · 历史 · 文化 · 使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 12,
+    "all": 13,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-places",
+    "tabs": 5,
+    "h": 189,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1024x768/doctrine.html": {
   "sw": 1024,
@@ -457,7 +1591,30 @@
   "hdr": [],
   "errs": [],
   "title": "改革宗专题 · 使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 13,
+    "all": 14,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-doctrine",
+    "tabs": 5,
+    "h": 130,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "1024x768/history.html": {
   "sw": 1024,
@@ -467,7 +1624,30 @@
   "hdr": [],
   "errs": [],
   "title": "时间 · 故事 · 地图 · 使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 7,
+    "all": 8,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-history",
+    "tabs": 5,
+    "h": 189,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1024x768/index.html": {
   "sw": 1024,
@@ -477,7 +1657,30 @@
   "hdr": [],
   "errs": [],
   "title": "使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 5,
+    "all": 6,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-acts28",
+    "tabs": 5,
+    "h": 248,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 28
+   }
+  ]
  },
  "1024x768/intro.html": {
   "sw": 1024,
@@ -487,7 +1690,41 @@
   "hdr": [],
   "errs": [],
   "title": "导论 · 结构 · 使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 8,
+    "all": 9,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-intro",
+    "tabs": 5,
+    "h": 189,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 15
+   },
+   {
+    "id": "mmap-speeches",
+    "tabs": 5,
+    "h": 130,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "1024x768/jerusalem.html": {
   "sw": 1024,
@@ -497,7 +1734,30 @@
   "hdr": [],
   "errs": [],
   "title": "耶路撒冷 · 1–7 章 · 使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 8,
+    "all": 9,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-jerusalem",
+    "tabs": 5,
+    "h": 130,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 7
+   }
+  ]
  },
  "1024x768/memory.html": {
   "sw": 1024,
@@ -507,7 +1767,30 @@
   "hdr": [],
   "errs": [],
   "title": "记忆 · 自测 · 使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 7,
+    "all": 8,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-memory",
+    "tabs": 5,
+    "h": 248,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 28
+   }
+  ]
  },
  "1024x768/missions.html": {
   "sw": 1024,
@@ -517,7 +1800,41 @@
   "hdr": [],
   "errs": [],
   "title": "宣教旅行 · 13–19 章 · 使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 9,
+    "all": 10,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-missions",
+    "tabs": 5,
+    "h": 130,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 7
+   },
+   {
+    "id": "mmap-journeys",
+    "tabs": 5,
+    "h": 189,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1024x768/rome.html": {
   "sw": 1024,
@@ -527,7 +1844,30 @@
   "hdr": [],
   "errs": [],
   "title": "往罗马 · 20–28 章 · 使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 10,
+    "all": 11,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-rome",
+    "tabs": 5,
+    "h": 130,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 9
+   }
+  ]
  },
  "1024x768/samaria.html": {
   "sw": 1024,
@@ -537,7 +1877,30 @@
   "hdr": [],
   "errs": [],
   "title": "犹太 · 撒马利亚 · 8–12 章 · 使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 6,
+    "all": 7,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-samaria",
+    "tabs": 5,
+    "h": 130,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 5
+   }
+  ]
  },
  "1024x768/sources.html": {
   "sw": 1024,
@@ -547,7 +1910,30 @@
   "hdr": [],
   "errs": [],
   "title": "来源 · 校验 · 使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 4,
+    "all": 5,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-sources",
+    "tabs": 5,
+    "h": 130,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 10
+   }
+  ]
  },
  "1024x768/threads.html": {
   "sw": 1024,
@@ -557,7 +1943,41 @@
   "hdr": [],
   "errs": [],
   "title": "主线 · 专题 · 使徒行传深读 GROKstudy",
-  "view": "tablet-land"
+  "view": "tablet-land",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 10,
+    "all": 11,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-threads",
+    "tabs": 5,
+    "h": 130,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 9
+   },
+   {
+    "id": "mmap-people",
+    "tabs": 5,
+    "h": 189,
+    "vh": 768,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1440x900/bible.html": {
   "sw": 1440,
@@ -567,7 +1987,30 @@
   "hdr": [],
   "errs": [],
   "title": "整本圣经与圣约 · 使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 5,
+    "all": 6,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-bible",
+    "tabs": 5,
+    "h": 130,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "1440x900/creeds.html": {
   "sw": 1440,
@@ -577,7 +2020,30 @@
   "hdr": [],
   "errs": [],
   "title": "三大普世信经 · 使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 6,
+    "all": 7,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-creeds",
+    "tabs": 5,
+    "h": 189,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1440x900/culture.html": {
   "sw": 1440,
@@ -587,7 +2053,30 @@
   "hdr": [],
   "errs": [],
   "title": "地理 · 历史 · 文化 · 使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 12,
+    "all": 13,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-places",
+    "tabs": 5,
+    "h": 189,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1440x900/doctrine.html": {
   "sw": 1440,
@@ -597,7 +2086,30 @@
   "hdr": [],
   "errs": [],
   "title": "改革宗专题 · 使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 13,
+    "all": 14,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-doctrine",
+    "tabs": 5,
+    "h": 130,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "1440x900/history.html": {
   "sw": 1440,
@@ -607,7 +2119,30 @@
   "hdr": [],
   "errs": [],
   "title": "时间 · 故事 · 地图 · 使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 7,
+    "all": 8,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-history",
+    "tabs": 5,
+    "h": 189,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1440x900/index.html": {
   "sw": 1440,
@@ -617,7 +2152,30 @@
   "hdr": [],
   "errs": [],
   "title": "使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 5,
+    "all": 6,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-acts28",
+    "tabs": 5,
+    "h": 248,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 28
+   }
+  ]
  },
  "1440x900/intro.html": {
   "sw": 1440,
@@ -627,7 +2185,41 @@
   "hdr": [],
   "errs": [],
   "title": "导论 · 结构 · 使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 8,
+    "all": 9,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-intro",
+    "tabs": 5,
+    "h": 189,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 15
+   },
+   {
+    "id": "mmap-speeches",
+    "tabs": 5,
+    "h": 130,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "1440x900/jerusalem.html": {
   "sw": 1440,
@@ -637,7 +2229,30 @@
   "hdr": [],
   "errs": [],
   "title": "耶路撒冷 · 1–7 章 · 使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 8,
+    "all": 9,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-jerusalem",
+    "tabs": 5,
+    "h": 130,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 7
+   }
+  ]
  },
  "1440x900/memory.html": {
   "sw": 1440,
@@ -647,7 +2262,30 @@
   "hdr": [],
   "errs": [],
   "title": "记忆 · 自测 · 使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 7,
+    "all": 8,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-memory",
+    "tabs": 5,
+    "h": 248,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 28
+   }
+  ]
  },
  "1440x900/missions.html": {
   "sw": 1440,
@@ -657,7 +2295,41 @@
   "hdr": [],
   "errs": [],
   "title": "宣教旅行 · 13–19 章 · 使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 9,
+    "all": 10,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-missions",
+    "tabs": 5,
+    "h": 130,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 7
+   },
+   {
+    "id": "mmap-journeys",
+    "tabs": 5,
+    "h": 189,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1440x900/rome.html": {
   "sw": 1440,
@@ -667,7 +2339,30 @@
   "hdr": [],
   "errs": [],
   "title": "往罗马 · 20–28 章 · 使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 10,
+    "all": 11,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-rome",
+    "tabs": 5,
+    "h": 130,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 9
+   }
+  ]
  },
  "1440x900/samaria.html": {
   "sw": 1440,
@@ -677,7 +2372,30 @@
   "hdr": [],
   "errs": [],
   "title": "犹太 · 撒马利亚 · 8–12 章 · 使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 6,
+    "all": 7,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-samaria",
+    "tabs": 5,
+    "h": 130,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 5
+   }
+  ]
  },
  "1440x900/sources.html": {
   "sw": 1440,
@@ -687,7 +2405,30 @@
   "hdr": [],
   "errs": [],
   "title": "来源 · 校验 · 使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 4,
+    "all": 5,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-sources",
+    "tabs": 5,
+    "h": 130,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 10
+   }
+  ]
  },
  "1440x900/threads.html": {
   "sw": 1440,
@@ -697,7 +2438,41 @@
   "hdr": [],
   "errs": [],
   "title": "主线 · 专题 · 使徒行传深读 GROKstudy",
-  "view": "desktop"
+  "view": "desktop",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 10,
+    "all": 11,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-threads",
+    "tabs": 5,
+    "h": 130,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 9
+   },
+   {
+    "id": "mmap-people",
+    "tabs": 5,
+    "h": 189,
+    "vh": 900,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1920x1080/bible.html": {
   "sw": 1920,
@@ -707,7 +2482,30 @@
   "hdr": [],
   "errs": [],
   "title": "整本圣经与圣约 · 使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 5,
+    "all": 6,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-bible",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "1920x1080/creeds.html": {
   "sw": 1920,
@@ -717,7 +2515,30 @@
   "hdr": [],
   "errs": [],
   "title": "三大普世信经 · 使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 6,
+    "all": 7,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-creeds",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1920x1080/culture.html": {
   "sw": 1920,
@@ -727,7 +2548,30 @@
   "hdr": [],
   "errs": [],
   "title": "地理 · 历史 · 文化 · 使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 12,
+    "all": 13,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-places",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1920x1080/doctrine.html": {
   "sw": 1920,
@@ -737,7 +2581,30 @@
   "hdr": [],
   "errs": [],
   "title": "改革宗专题 · 使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 13,
+    "all": 14,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-doctrine",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "1920x1080/history.html": {
   "sw": 1920,
@@ -747,7 +2614,30 @@
   "hdr": [],
   "errs": [],
   "title": "时间 · 故事 · 地图 · 使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 7,
+    "all": 8,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-history",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1920x1080/index.html": {
   "sw": 1920,
@@ -757,7 +2647,30 @@
   "hdr": [],
   "errs": [],
   "title": "使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 5,
+    "all": 6,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-acts28",
+    "tabs": 5,
+    "h": 189,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 28
+   }
+  ]
  },
  "1920x1080/intro.html": {
   "sw": 1920,
@@ -767,7 +2680,41 @@
   "hdr": [],
   "errs": [],
   "title": "导论 · 结构 · 使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 8,
+    "all": 9,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-intro",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 15
+   },
+   {
+    "id": "mmap-speeches",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 12
+   }
+  ]
  },
  "1920x1080/jerusalem.html": {
   "sw": 1920,
@@ -777,7 +2724,30 @@
   "hdr": [],
   "errs": [],
   "title": "耶路撒冷 · 1–7 章 · 使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 8,
+    "all": 9,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-jerusalem",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 7
+   }
+  ]
  },
  "1920x1080/memory.html": {
   "sw": 1920,
@@ -787,7 +2757,30 @@
   "hdr": [],
   "errs": [],
   "title": "记忆 · 自测 · 使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 7,
+    "all": 8,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-memory",
+    "tabs": 5,
+    "h": 189,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 28
+   }
+  ]
  },
  "1920x1080/missions.html": {
   "sw": 1920,
@@ -797,7 +2790,41 @@
   "hdr": [],
   "errs": [],
   "title": "宣教旅行 · 13–19 章 · 使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 9,
+    "all": 10,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-missions",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 7
+   },
+   {
+    "id": "mmap-journeys",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  },
  "1920x1080/rome.html": {
   "sw": 1920,
@@ -807,7 +2834,30 @@
   "hdr": [],
   "errs": [],
   "title": "往罗马 · 20–28 章 · 使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 10,
+    "all": 11,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-rome",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 9
+   }
+  ]
  },
  "1920x1080/samaria.html": {
   "sw": 1920,
@@ -817,7 +2867,30 @@
   "hdr": [],
   "errs": [],
   "title": "犹太 · 撒马利亚 · 8–12 章 · 使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 6,
+    "all": 7,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-samaria",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 5
+   }
+  ]
  },
  "1920x1080/sources.html": {
   "sw": 1920,
@@ -827,7 +2900,30 @@
   "hdr": [],
   "errs": [],
   "title": "来源 · 校验 · 使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 4,
+    "all": 5,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-sources",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 10
+   }
+  ]
  },
  "1920x1080/threads.html": {
   "sw": 1920,
@@ -837,6 +2933,40 @@
   "hdr": [],
   "errs": [],
   "title": "主线 · 专题 · 使徒行传深读 GROKstudy",
-  "view": "wide"
+  "view": "wide",
+  "v41": {
+   "contrast": [],
+   "toc": {
+    "f": 1,
+    "d": 10,
+    "all": 11,
+    "ordered": "1",
+    "ok": true
+   }
+  },
+  "v42": [
+   {
+    "id": "mmap-threads",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 9
+   },
+   {
+    "id": "mmap-people",
+    "tabs": 5,
+    "h": 130,
+    "vh": 1080,
+    "hh": 102,
+    "onescreen": true,
+    "trunc": [],
+    "overflow": false,
+    "ntiles": 16
+   }
+  ]
  }
 }
