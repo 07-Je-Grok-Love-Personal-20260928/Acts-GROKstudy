@@ -105,6 +105,68 @@ async def interact(pg):
         except Exception:
             pass
         await pg.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
+
+    # v4.1: theme contrast + overflow; TOC focus; dock
+    try:
+        await pg.evaluate("""() => {
+          const html=document.documentElement;
+          const launch=document.getElementById('launchbtn');
+          const dock=document.getElementById('dock');
+          if(launch&&dock){ launch.setAttribute('aria-expanded','true'); dock.hidden=false; }
+        }""")
+        themes=['night','dusk','light','mist']
+        contrast_issues=[]
+        for name in themes:
+            await pg.evaluate("""(name) => { document.documentElement.dataset.theme=name; }""", name)
+            await pg.wait_for_timeout(60)
+            info=await pg.evaluate("""(name) => {
+              const cs=getComputedStyle(document.documentElement);
+              const bg=cs.getPropertyValue('--bg').trim()||getComputedStyle(document.body).backgroundColor;
+              const fg=cs.getPropertyValue('--fg').trim()||getComputedStyle(document.body).color;
+              function lum(c){
+                c=c.trim();
+                let r,g,b;
+                if(c[0]==='#'){
+                  const h=c.slice(1);
+                  const n=h.length===3?[h[0]+h[0],h[1]+h[1],h[2]+h[2]]:[h.slice(0,2),h.slice(2,4),h.slice(4,6)];
+                  [r,g,b]=n.map(x=>parseInt(x,16)/255);
+                } else {
+                  const m=c.match(/([0-9]+).*?([0-9]+).*?([0-9]+)/); if(!m) return 1;
+                  [r,g,b]=[m[1],m[2],m[3]].map(x=>+x/255);
+                }
+                const k=x=>x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4);
+                return 0.2126*k(r)+0.7152*k(g)+0.0722*k(b);
+              }
+              const ratio=(Math.max(lum(fg),lum(bg))+0.05)/(Math.min(lum(fg),lum(bg))+0.05);
+              const de=document.documentElement, vw=de.clientWidth;
+              return {name, ratio:+ratio.toFixed(2), sw:de.scrollWidth, vw, bg, fg};
+            }""", name)
+            if info['ratio']<4.2:
+                contrast_issues.append(name+':'+str(info['ratio']))
+            if info['sw']>info['vw']+2:
+                contrast_issues.append(name+'-overflow')
+        await pg.evaluate("""() => {
+          const launch=document.getElementById('launchbtn');
+          const dock=document.getElementById('dock');
+          if(launch&&dock){ launch.setAttribute('aria-expanded','false'); dock.hidden=true; }
+          document.documentElement.dataset.theme=localStorage.getItem('acts-theme')||'night';
+        }""")
+        # TOC: pick a mid-page L1, click, expect toc-focus and others toc-dim
+        tocstat=await pg.evaluate("""() => {
+          const a=document.querySelector('.toc-page > .tl1:nth-child(2) a.t1') || document.querySelector('.toc-page > .tl1 a.t1');
+          if(a){ a.click(); }
+          const f=document.querySelectorAll('.toc-page > .tl1.toc-focus').length;
+          const d=document.querySelectorAll('.toc-page > .tl1.toc-dim').length;
+          const all=document.querySelectorAll('.toc-page > .tl1').length;
+          const el=document.querySelector('.toc-page > .tl1.toc-focus');
+          const ordered=el?getComputedStyle(el).order:'';
+          return {f,d,all,ordered,ok: (all<=1) || (f===1 && d===all-1)};
+        }""")
+        # stash on page for main() to read
+        await pg.evaluate("""(x) => { window.__v41 = x; }""", {'contrast':contrast_issues, 'toc':tocstat})
+    except Exception as e:
+        await pg.evaluate("""(s) => { window.__v41 = {err:s}; }""", str(e)[:200])
+
     await pg.wait_for_timeout(200)
 
 async def main():
@@ -126,7 +188,10 @@ async def main():
                 assert "使徒行传" in title, (f,title)
                 await interact(pg)
                 r=await pg.evaluate(JS); r["errs"]=errs[:]; r["title"]=title; r["view"]=tag
-                ok = r["sw"]<=r["vw"]+2 and not r["off"] and not r["clip"] and not r["hdr"] and not r["errs"]
+                v41=await pg.evaluate("window.__v41||{}")
+                r["v41"]=v41
+                v41bad=bool(v41.get("contrast") or v41.get("err") or (v41.get("toc") and not v41["toc"].get("ok") and v41["toc"].get("all",0)>1))
+                ok = r["sw"]<=r["vw"]+2 and not r["off"] and not r["clip"] and not r["hdr"] and not r["errs"] and not v41bad
                 bad += (not ok); rep[f"{w}x{h}/{f}"]=r
                 print(("OK " if ok else "BAD"),f"{w}x{h}",f,"sw",r["sw"],"vw",r["vw"],r["off"][:3],r["clip"][:3],r["hdr"],r["errs"][:2])
                 if tag in ("phone","desktop") or not ok:

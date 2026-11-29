@@ -1,0 +1,130 @@
+{
+  "desk-1x": {
+    "index.html": {
+      "fps": 60.6,
+      "jank": 0,
+      "max": 16.8,
+      "frames": 83,
+      "ms": 1370.5,
+      "longTasks": 0,
+      "longMs": 0,
+      "scrollH": 4797
+    },
+    "history.html": {
+      "fps": 60.2,
+      "jank": 0,
+      "max": 16.8,
+      "frames": 173,
+      "ms": 2872.5,
+      "longTasks": 0,
+      "longMs": 0,
+      "scrollH": 9151
+    },
+    "rome.html": {
+      "fps": 60.2,
+      "jank": 0,
+      "max": 16.8,
+      "frames": 212,
+      "ms": 3519.4,
+      "longTasks": 0,
+      "longMs": 0,
+      "scrollH": 21983
+    }
+  },
+  "desk-4x": {
+    "index.html": {
+      "fps": 59.1,
+      "jank": 1,
+      "max": 33.3,
+      "frames": 83,
+      "ms": 1404.9,
+      "longTasks": 1,
+      "longMs": 219,
+      "scrollH": 4797
+    },
+    "history.html": {
+      "fps": 57.6,
+      "jank": 8,
+      "max": 33.4,
+      "frames": 173,
+      "ms": 3005.1,
+      "longTasks": 1,
+      "longMs": 61,
+      "scrollH": 9151
+    },
+    "rome.html": {
+      "fps": 55.8,
+      "jank": 12,
+      "max": 50,
+      "frames": 196,
+      "ms": 3512.6,
+      "longTasks": 2,
+      "longMs": 118,
+      "scrollH": 21983
+    }
+  },
+  "phone-1x": {
+    "index.html": {
+      "fps": 60.1,
+      "jank": 0,
+      "max": 16.8,
+      "frames": 186,
+      "ms": 3094,
+      "longTasks": 0,
+      "longMs": 0,
+      "scrollH": 9681
+    },
+    "history.html": {
+      "fps": 60.3,
+      "jank": 0,
+      "max": 16.8,
+      "frames": 212,
+      "ms": 3515.6,
+      "longTasks": 0,
+      "longMs": 0,
+      "scrollH": 13124
+    },
+    "rome.html": {
+      "fps": 60.2,
+      "jank": 0,
+      "max": 16.8,
+      "frames": 211,
+      "ms": 3506.9,
+      "longTasks": 1,
+      "longMs": 58,
+      "scrollH": 25807
+    }
+  },
+  "phone-4x": {
+    "index.html": {
+      "fps": 60.1,
+      "jank": 0,
+      "max": 16.8,
+      "frames": 186,
+      "ms": 3092.8,
+      "longTasks": 1,
+      "longMs": 220,
+      "scrollH": 9681
+    },
+    "history.html": {
+      "fps": 59.3,
+      "jank": 2,
+      "max": 50,
+      "frames": 208,
+      "ms": 3507,
+      "longTasks": 2,
+      "longMs": 264,
+      "scrollH": 13124
+    },
+    "rome.html": {
+      "fps": 58,
+      "jank": 2,
+      "max": 116.7,
+      "frames": 204,
+      "ms": 3520,
+      "longTasks": 2,
+      "longMs": 277,
+      "scrollH": 25474
+    }
+  }
+}
