@@ -2,6 +2,7 @@
 import json, re
 from common import vr_span,  md, esc, vtext
 from chap import SEC
+from mmap_ui import mmap_memory
 def plain(s): return re.sub(r'\{\{(.+?)\}\}',r'\1',re.sub(r'(\*\*|!!|==|\[\[|\]\])','',s))
 def data(chs):
     return [dict(id=f'c{c["no"]}',n=f'第 {c["no"]} 章 · {c["t"]}',ab=str(c["no"]),ic=c["ic"],kw=c["kw"],kv=c["kv"],kvt=vtext(c["kv"]),place=plain(c["place"]).split("（")[0][:30],date=plain(c["date"]),mn=plain(c["mn"]),g=c["sec"],c=SEC[c["sec"]][1],ch=1,pg=SEC[c["sec"]][2]+f'#c{c["no"]}') for c in chs]
@@ -11,7 +12,8 @@ MN=[("jer","1–7","升 灵 瘸 审 亚 七 司","升天 · 圣灵降临 · 医�
     ("rom","20–28","米 捕 辩 谋 腓 非 亚 船 罗","米利都 · 被捕 · 台阶自辩 · 密谋 · 腓力斯 · 非斯都 · 亚基帕 · 船难 · 罗马")]
 def build(chs):
     D=data(chs)
-    b=['<h2 id="m1">一、28 章口诀（四段）</h2><div class="mnem glass reveal">'+"".join(f'<p class="big" style="color:{SEC[g][1]}"><small>{r} 章</small> {t}</p><p class="note">{d}</p>' for g,r,t,d in MN)+'<p class="note">总口诀：<b class="key">“京 · 犹撒 · 旅 · 罗”</b>——耶路撒冷（7 章）、犹太撒马利亚（5 章）、宣教旅行（7 章）、往罗马（9 章）：7-5-7-9，合 28 章。</p></div>']
+    b=[mmap_memory(chs)]
+    b.append('<h2 id="m1">一、28 章口诀（四段）</h2><div class="mnem glass reveal">'+"".join(f'<p class="big" style="color:{SEC[g][1]}"><small>{r} 章</small> {t}</p><p class="note">{d}</p>' for g,r,t,d in MN)+'<p class="note">总口诀：<b class="key">“京 · 犹撒 · 旅 · 罗”</b>——耶路撒冷（7 章）、犹太撒马利亚（5 章）、宣教旅行（7 章）、往罗马（9 章）：7-5-7-9，合 28 章。</p></div>')
     b.append('<div class="chips">'+"".join(f'<a class="chip" href="{d["pg"]}" style="--c:{d["c"]}"><span>{d["ic"]}</span>{d["ab"]}<small>{d["kw"]}</small></a>' for d in D)+'</div>')
     b.append('<h3 id="m1b">🔢 数字记忆</h3><div class="tbl"><table><tbody>'+"".join(f'<tr><td><b class="key">{a}</b></td><td>{md(c)}</td></tr>' for a,c in [("1:8","全书大纲：耶路撒冷 → 犹太 → 撒马利亚 → 地极"),("40","复活后显现四十天（{{徒1:3}}）"),("120","楼上祷告的人数（{{徒1:15}}）"),("3000 / 5000","五旬节受洗三千（2:41）；男丁约五千（4:4）"),("7","选立七位执事（6:3）"),("3","保罗归信讲述三次（9、22、26）；三次宣教旅行；三位官员宣告无罪"),("6","六个进展报告：6:7 · 9:31 · 12:24 · 16:5 · 19:20 · 28:31"),("276","船上的人数（{{徒27:37}}）"),("2","在凯撒利亚两年（24:27）、在罗马两年（28:30）")])+'</tbody></table></div>')
     b.append('<h2 id="m2">二、28 章钥字 + 钥节 + 记忆钩</h2><div class="tbl"><table><thead><tr><th>章</th><th>钥字</th><th>钥节</th><th>记忆钩</th><th>何时 · 何地</th></tr></thead><tbody>'+"".join(f'<tr style="--c:{d["c"]}"><td class="bk"><a href="{d["pg"]}">{d["ic"]} {d["n"]}</a></td><td><b class="key">{d["kw"]}</b></td><td>{vr_span(d["kv"])}</td><td>{esc(d["mn"])}</td><td><small>{esc(d["date"])} · {esc(d["place"])}</small></td></tr>' for d in D)+'</tbody></table></div>')

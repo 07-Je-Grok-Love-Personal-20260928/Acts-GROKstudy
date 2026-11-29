@@ -5,6 +5,7 @@ from common import page, QUOTES, VER, DATE, md
 from acts_a import CH_A; from acts_b import CH_B; from acts_c import CH_C; from acts_d import CH_D
 from chap import chapter, mindtree, gtable
 import geo, p_whole, p_intro, p_hist, p_doc, p_creed, p_mem, p_misc, p_cult, p_threads, maps_ui, enrich, vref, rcuv, re as _re, html as _H
+from mmap_ui import mmap_chapters, mmap_journeys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(ROOT, "docs")
 os.makedirs(os.path.join(D, "assets", "geo"), exist_ok=True)
 geo.base_svg(os.path.join(D, "assets", "geo", "med.svg"))
@@ -35,7 +36,8 @@ def W(fn, html):
 
 UNPARSED=[]
 def grp(fn, title, sub, chs, intro):
-    body = f'<h2 id="ov">🗂️ 本段总览</h2><div class="card glass"><p>{md(intro)}</p></div>' + mindtree(title, chs) + gtable(chs) + "".join(chapter(c) for c in chs)
+    mid = fn.replace(".html", "")
+    body = f'<h2 id="ov">🗂️ 本段总览</h2><div class="card glass"><p>{md(intro)}</p></div>' + mmap_chapters(chs, mid=mid, title=f"图标记忆地图 · {title}") + (mmap_journeys() if mid == "missions" else "") + mindtree(title, chs) + gtable(chs) + "".join(chapter(c) for c in chs)
     W(fn, page(fn, title, sub, body, maps=True))
 W("index.html", page("index.html", "使徒行传深读", "教会历史的第一章 · 28 章逐章 · 整本圣经与圣约 · 时间故事地图 · 欧陆改革宗 · 三项联合信条与三大信经逐字对照", p_misc.index(CH), "home"))
 W("bible.html", page("bible.html", "整本圣经与圣约", "先看全景：使徒行传在创造—堕落—救赎—成全的救赎历史与恩典之约中的位置", p_whole.build()))

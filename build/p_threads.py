@@ -3,6 +3,7 @@
 from common import md, cq, verse_card
 from anim_ui import render_anim
 from maps_ui import thematic_pair
+from mmap_ui import mmap_threads, mmap_people
 
 def _card(hid, ic, title, body):
     return f'<article class="modcard glass" id="{hid}"><h3>{ic} {title}</h3><div>{md(body)}</div></article>'
@@ -10,6 +11,7 @@ def _card(hid, ic, title, body):
 def build(CH):
     b=[]
     # 一句话核心
+    b.append(mmap_threads())
     b.append('<h2 id="t-core">一、二十八章：一句话核心</h2><p>每章只记一句：圣灵作什么、教会被带到哪里、基督的国度怎样推进。</p><div class="tbl"><table><thead><tr><th>章</th><th>钥字</th><th>一句话核心</th><th>基督 / 圣约主线</th></tr></thead><tbody>')
     for c in CH:
         th=c.get("thread") or "升天之主用圣灵推进恩典之约。"
@@ -67,7 +69,7 @@ def build(CH):
              "".join(f'<tr><td><b>{a}</b></td><td>{md(c)}</td><td>{d}</td></tr>' for a,c,d in IX)+
              '</tbody></table></div>')
 
-    b.append('<h2 id="t-people">七、人物速写（只记本质）</h2><div class="chr">')
+    b.append('<h2 id="t-people">七、人物速写（只记本质）</h2>'+mmap_people()+'<div class="chr">')
     PPL=[
         ("彼得","从三次不认主到五旬节放胆。钥匙是见证复活的基督，并向哥尼流承认「神是不偏待人的」。他不是教会的根基，根基是他所传的那一位。"),
         ("约翰","较少独自发言，却与彼得同站公会，显出使徒见证是群体的、不是个人魅力。"),

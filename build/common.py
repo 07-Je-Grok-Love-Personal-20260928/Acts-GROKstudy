@@ -3,7 +3,7 @@ import json, re, html as H
 from rcuv import verses
 import vref
 CCI = "/workspace/cci"
-VER = "v4.1.0"; DATE = "2026-11-29"; ASSET_V = "20261129d"
+VER = "v4.2.0"; DATE = "2026-11-29"; ASSET_V = "20261129e"
 def strip(t): return re.sub(r'\^\d+', '', t)
 _c = json.load(open(f"{CCI}/creeds.json")); _h = json.load(open(f"{CCI}/heidelberg.json"))
 _b = json.load(open(f"{CCI}/belgic.json")); _d = json.load(open(f"{CCI}/dort.json"))
@@ -317,7 +317,7 @@ def page(fn, title, sub, body, hero_cls="", extra_head="", maps=False):
 {src_footer(fn)}
 </main>
 {dock_html()}
-{maps_js}<script src="assets/anim.js?v={ASSET_V}" defer></script><script src="assets/verse.js?v={ASSET_V}" defer></script><script src="assets/app.js?v={ASSET_V}" defer></script></body></html>'''
+{maps_js}<script src="assets/anim.js?v={ASSET_V}" defer></script><script src="assets/verse.js?v={ASSET_V}" defer></script><script src="assets/mmap.js?v={ASSET_V}" defer></script><script src="assets/app.js?v={ASSET_V}" defer></script></body></html>'''
 
 _W = json.load(open("/workspace/Westminster-Standards-GROKstudy/generator/data/standards.json"))
 def _ws(t): return re.sub(r'⟦\d+⟧', '', t)

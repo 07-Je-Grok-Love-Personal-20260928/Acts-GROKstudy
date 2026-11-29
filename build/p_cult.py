@@ -4,12 +4,13 @@ from maps_ui import (mappair, concept_geo, path_schematic, diaspora_schematic,
                      religion_schematic, ring_schematic, thematic_pair)
 from maps_extra import JOURNEY_SCH
 from geo import JOURNEYS, EARLY
+from mmap_ui import mmap_places
 
 def _hist(ps):
     return "".join(f'<p>{md(p)}</p>' for p in ps)
 
 def build():
-    b=[]
+    b=[mmap_places()]
     b.append('<div class="intro2 glass reveal"><p>'+md(
         "使徒行传不是抽象寓言，而是**发生在罗马帝国里的真实历史**。行省、大道、海路、会堂、偶像与官员，构成福音前进的舞台。++地理不是装饰++：明白这些背景，才能读懂为什么保罗先走会堂、为什么能上诉凯撒、为什么以弗所会暴动、为什么船要在米利大过冬。本节把地图、历史与文化收在一处——先看概念图（离线），再看可切换多源的实景图。"
     )+'</p></div>')

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from common import md, esc, cq, wq, verse_card
+from mmap_ui import mmap_bible
 def eras():
     E=[("🌳","创造","创1–2","神造天地与人；人受托治理全地","徒14:15；徒17:24-26"),
        ("🍎","堕落","创3","罪与死进入世界；女人后裔的应许","徒17:30-31（审判）"),
@@ -36,7 +37,7 @@ def covflow():
         s+=f'<div class="cstep reveal" style="--i:{i}"><small>{r}</small><b>{t}</b><p>{d}</p><span class="cep">🔥 {ep}</span></div>'+('<i class="carr">➜</i>' if i<len(C)-1 else '')
     return s+'</div><p class="note">同一个恩典之约，在不同时代以不同方式施行。使徒行传所记载的，正是这个约从以色列扩展到万国的历史时刻。</p>'
 def build():
-    b=[]
+    b=[mmap_bible()]
     b.append('<h2 id="w1">一、跳出框架：使徒行传在整本圣经中的位置</h2>')
     b.append('<h3 id="w1a">📚 正典中的“枢纽”</h3><div class="canon glass reveal"><div class="cz ot"><b>旧约 39 卷</b><span>应许 · 影儿 · 预言</span><em>神要祝福万国</em></div><div class="cz gos"><b>四福音</b><span>基督所行所教</span><em>“开头”</em></div><div class="cz act"><b>使徒行传</b><span>升天之主藉圣灵继续作工</span><em>从耶路撒冷到罗马</em></div><div class="cz ep"><b>书信 21 卷</b><span>写给行传中建立的教会</span><em>意义与生活</em></div><div class="cz rev"><b>启示录</b><span>终局</span><em>万国在宝座前</em></div></div>')
     b.append(f'<div class="callout key-c"><b>💡 整体观：</b>{md("使徒行传是**四福音与书信之间的桥梁**：没有它，我们不知道保罗是谁、加拉太和以弗所在哪里、外邦人怎样进入教会。更深地说，它是**旧约“万国蒙福”应许的历史应验**：从巴别塔的分散（创 11）到五旬节的聚集（徒 2），从亚伯拉罕的呼召（创 12）到“直到地极”（徒 1:8）。")}</div>')

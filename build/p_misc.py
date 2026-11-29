@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 from common import md, esc, cq, verse_card, VER, DATE, CREEDS, callout
 from chap import SEC, mindtree
+from mmap_ui import mmap_chapters, mmap_sources
 def index(chs):
     b=['<div class="intro2 glass reveal"><p>'+md("使徒行传是**教会历史的第一章**：复活升天的基督藉着圣灵与圣道，把福音从耶路撒冷带到罗马。本站先从**整本圣经与圣约**看它的位置，再看**导论结构**与**时间、故事、地图、文化**，然后逐章深读 28 章（故事线、真实背景、前因后果、圣经神学、==圣约神学==、!!难点!!、信条对照、应用），最后用**改革宗专题**、**三大信经**与**记忆自测**把它们收拢。")+'</p></div>']
-    b.append('<h2 id="i1">📚 28 章一览</h2><div class="bgrid">'+"".join(f'<a class="bk glass reveal" href="{SEC[c["sec"]][2]}#c{c["no"]}" style="--gc:{SEC[c["sec"]][1]}"><span class="bi">{c["ic"]}</span><b>{c["no"]} · {c["t"]}</b><small>{c["kw"]}</small></a>' for c in chs)+'</div>')
+    b.append('<h2 id="i1">📚 28 章一览</h2>'+mmap_chapters(chs))
+    b.append('<div class="bgrid">'+"".join(f'<a class="bk glass reveal" href="{SEC[c["sec"]][2]}#c{c["no"]}" style="--gc:{SEC[c["sec"]][1]}"><span class="bi">{c["ic"]}</span><b>{c["no"]} · {c["t"]}</b><small>{c["kw"]}</small></a>' for c in chs)+'</div>')
     b.append('<div class="glegend">'+"".join(f'<span style="--gc:{c}">{n}</span>' for n,c,_ in SEC.values())+'</div>')
     b.append('<h2 id="i2">🧭 学习路线</h2><div class="flow">'+"".join(f'<a class="fstep" href="{h}"><span class="n">{k+1}</span>{t}</a>'+('<i class="farr">➜</i>' if k<8 else '') for k,(h,t) in enumerate([("bible.html","整本圣经与圣约：先看全景"),("intro.html","导论：作者、目的、结构、讲道"),("history.html","时间线、故事线、总地图"),("culture.html","行省、道路、城市、离散与宗教"),("jerusalem.html","逐章深读（四段 28 章）"),("threads.html","主线专题：圣灵、职分、祷告、信条索引"),("doctrine.html","十二个改革宗专题 · 信条对照"),("creeds.html","三大信经背诵与比较"),("memory.html","口诀、记忆卡、小考")]))+'</div>')
     b.append('<h2 id="i3">🌳 全书思维导图</h2>'+mindtree("🔥 使徒行传 28 章",chs))
@@ -25,7 +27,7 @@ def sources(stats):
        ("经文与地图",[("和合本修订版（RCUV 2010，简体）：信望爱站 bible.fhl.net JSON API（version=rcuv）","https://bible.fhl.net/"),("Natural Earth 地图数据（公有领域）","https://www.naturalearthdata.com/"),("Leaflet（自托管，BSD-2-Clause）","https://leafletjs.com/"),("OpenStreetMap 图块","https://www.openstreetmap.org/copyright"),("Esri World Imagery / Topo / Street 图块","https://www.esri.com/"),("OpenTopoMap（CC-BY-SA）","https://opentopomap.org/"),("维基共享资源（自由许可影像，若页面引用）","https://commons.wikimedia.org/")]),
        ("改革宗参考（未直接引用原文，仅供延伸）",[("ccreformed.org","https://www.ccreformed.org/"),("reformedbeginner.net","https://reformedbeginner.net/"),("加拿大改革宗教会 CanRC","https://canrc.org/"),("北美联合改革宗教会 URCNA","https://www.urcna.org/"),("传承改革宗教会 HRC","https://heritagereformed.com/"),("基督教改革宗教会 PRCA","https://prca.org/"),("正统长老会 OPC","https://opc.org/"),("Mid-America Reformed Seminary","https://www.midamerica.edu/"),("Canadian Reformed Theological Seminary","https://crts.ca/"),("Puritan Reformed Theological Seminary","https://prts.edu/"),("Westminster Theological Seminary（Gaffin 等）","https://www.wts.edu/")]),
        ("威斯敏斯特标准（比较用）",[("RTF-USA 简体中文译本（贾少彬 译），本站引文取自其数据","https://rtf-usa.org/")])]
-    b=['<h2 id="s1">🔖 来源</h2>']
+    b=['<h2 id="s1">🔖 来源</h2>'+mmap_sources()]
     for k,(t,L) in enumerate(S): b.append(f'<h3 id="s1-{k}">{t}</h3><ul class="src">'+"".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n,u in L)+'</ul>')
     b.append('<h2 id="s2">✅ 校验结果（构建时自动生成）</h2><div class="tbl"><table><tbody>'+"".join(f'<tr><td><b>{k}</b></td><td>{v}</td></tr>' for k,v in stats)+'</tbody></table></div>')
     b.append('<h2 id="s3">⚠️ 说明与局限</h2><ul class="src"><li>信条引文逐字取自 ccifellowship.org 的中文译本；其他译本措辞可能不同。</li><li>年代多为近似值（保守学者常见观点），学界有其他看法。</li><li>地图路线为依据使徒行传地名连成的示意线，不代表精确的古代道路。在线底图来自第三方图块服务，网络不稳时会自动切换；示意图始终离线可用。</li><li>讲解、口诀与图表为本站学习整理，不是任何教会的正式文件；权威在圣经，其次在教会公认的信条。</li><li>“🔊 朗读”使用浏览器内置语音合成（Web Speech API），音色因设备而异。</li></ul>')
@@ -36,6 +38,7 @@ def sources(stats):
 <tr><td>v3.1.0</td><td>2026-11-14</td><td>新增专题地图（五旬节万邦、腓利、扫罗、彼得、安提阿分散、三次旅行编号站、受审路线、船难与风向、厄纳齐亚/亚比亚大道、亚细亚七教会、圣城平面）；可播放/暂停/拖动的路线与示意图动画、进展报告柱状图、时间线回放、会议与受审流程、船难六幕；逐章讲章剖析与难点补强。标签 <code>v3.1.0-20261114</code>。镜像仍保留：见 README。</td></tr>
 <tr><td>v4.0.0</td><td>2026-11-29</td><td>经文出处弹出和合本修订版（RCUV 2010，离线打包）；来源与说明移至页底；主线专题（圣灵、职分、祷告、受苦、信条索引、人物、文学模式、行传到书信）；新地图与动画；四套主题与右下角工具坞；目录横栏与当前枝移顶。标签 <code>v4.0.0-20261129</code>。当前镜像见 README。</td></tr>
 <tr><td>v4.1.0</td><td>2026-11-29</td><td>按站内阅读偏好逐项核对并补齐：问答 Q/A 徽章、目录一级「一、」序号、记忆段标题完整换行、导航「撒马利亚」、主题对照 X／Facebook 观感、图标按钮补 tooltip。标签 <code>v4.1.0-20261129</code>。当前镜像见 README。</td></tr>
+<tr><td>v4.2.0</td><td>2026-11-29</td><td>各模块图标记忆地图：五种看法（一屏图块、完整标题、结构分段、圣约脉络、关键词谱）可切换；默记自测；图块入场与脉络动画。标签 <code>v4.2.0-20261129</code>。当前镜像见 README。</td></tr>
 
 </tbody></table></div>""")
     return "".join(b)
