@@ -21,7 +21,15 @@ def chapter(c):
     ol="".join(f'<li><b>{esc(r)}</b> {md(t)}</li>' for r,t in c["ol"])
     hards="".join(f'<details class="hardq"><summary>⚠️ {md(q)}</summary><p>{md(a)}</p></details>' for q,a in c.get("hard",[]))
     confs="".join(conf(x) for x in c.get("conf",[]))
-    apps="".join(f'<li>{md(a)}</li>' for a in c["app"])
+    apps="".join(
+        f'<li><span class="app-tag">{esc(a[0])}</span> {md(a[1])}</li>' if isinstance(a, (tuple, list)) else f'<li>{md(a)}</li>'
+        for a in c["app"]
+    )
+    discs="".join(
+        f'<details class="discq"><summary class="dq-s"><span class="qab qab-q" aria-hidden="true">Q</span><span class="dq-t">{md(q)}</span></summary><div class="dq-a"><span class="qab qab-a" aria-hidden="true">A</span><div>{md(a)}</div></div></details>'
+        for q,a in c.get("discuss",[])
+    )
+    disc_blk=f'<aside class="co co-disc"><h4 id="{i}-dq">💬 讨论题 · 点开看参考解析</h4>{discs}</aside>' if discs else '' 
     hard_blk=f'<aside class="co co-hard"><h4 id="{i}-hd">⚠️ 难点 · 点开看改革宗解答</h4>{hards}</aside>' if hards else ''
     bits=[]
     for mid in c.get("xmaps") or []:
@@ -44,6 +52,7 @@ def chapter(c):
 <h3 id="{i}-rf">🌷 欧陆改革宗要点</h3><div class="two"><aside class="co co-key"><h4 id="{i}-core">⭐ 重点 · 本质核心</h4><div>{md(c["rf"])}</div></aside>{hard_blk}</div>
 {f'<div class="confs">{confs}</div>' if confs else ''}
 <h3 id="{i}-ap">🌱 应用与记忆</h3>
+{disc_blk}
 <aside class="co co-app"><h4 id="{i}-appx">🌱 应用 · 今天怎样活</h4><ul class="apps">{apps}</ul></aside>
 <aside class="co co-mem"><h4 id="{i}-mn">🧠 记忆钩 · 第 {c["no"]} 章</h4><div>{md(c["mn"])}</div></aside>
 <div class="flip" tabindex="0" role="button" aria-label="翻转记忆卡"><div class="fi-in"><div class="ff"><span>🧠 记忆钩</span><b>第 {c["no"]} 章 · {c["kw"]}</b><em>点按翻转</em></div><div class="fb"><p>{md(c["mn"])}</p></div></div></div>

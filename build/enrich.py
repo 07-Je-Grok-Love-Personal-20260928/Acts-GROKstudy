@@ -192,6 +192,9 @@ _e(28,
  xmaps=["appia"],
 )
 
+
+from v43_content import EXTRA_HARD, DISCUSS, APPS_V43
+
 def apply(chs):
     for c in chs:
         e=E.get(c["no"]) or {}
@@ -210,3 +213,13 @@ def apply(chs):
             c["conf"]=list(c["conf"])+list(e["conf"])
         if c["no"] in THREAD and not c.get("thread"):
             c["thread"]=THREAD[c["no"]]
+        if c["no"] in EXTRA_HARD:
+            c.setdefault("hard", [])
+            have={h[0] for h in c["hard"]}
+            for q,a in EXTRA_HARD[c["no"]]:
+                if q not in have:
+                    c["hard"].append((q,a))
+        if c["no"] in DISCUSS:
+            c["discuss"]=list(DISCUSS[c["no"]])
+        if c["no"] in APPS_V43:
+            c["app"]=list(APPS_V43[c["no"]])

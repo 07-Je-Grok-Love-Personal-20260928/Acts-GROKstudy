@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """地图对：离线概念示意图（SVG）+ 可切换多源的在线 Leaflet 实景图。"""
-import json, math, html as H
+import json, math, re, html as H
 from geo import C, WP, JOURNEYS, EARLY, P, W as GW, H as GH, ll, smooth, actsmap, chmap
 
 def esc(s): return H.escape(s, quote=True)
@@ -80,7 +80,7 @@ def path_schematic(title, stops, color="#4fb3ff", kind="land", caption=""):
         ic={"port":"⚓","sea":"🌊","event":"✦","rome":"🏛","jer":"★"}.get(kd,"")
         lab=f"{ic}{name}" if ic else name
         nodes+=f'<g class="sn"><circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="{color}" stroke="#fff" stroke-width="2"/>'
-        nodes+=f'<text x="{x:.1f}" y="{y+(28 if i%2 else -18):.1f}" text-anchor="middle" font-size="13">{esc(lab)}</text></g>'
+        nodes+=f'<text x="{x:.1f}" y="{y+(28 if i%2 else -18):.1f}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#e8ecf6">{esc(lab)}</text></g>'
     if kind=="sea":
         sea=f'<rect width="100%" height="100%" fill="url(#sg{uid})"/>'
     else:
@@ -208,10 +208,20 @@ def mappair(mid, title, schematic, hist, play=True, caption="概念示意图（�
         return f'<button type="button" data-src="{i}"{on}>{esc(n)}</button>'
     btns="".join(_btn(i,n) for i,n in SRCS_BTNS)
     pl='<button type="button" class="btn play-live">▶ 播放路线</button>' if play else ""
+    if "mapscroll" in schematic or "svgscroll" in schematic:
+        sch_body = schematic
+    else:
+        _m = re.search(r'viewBox="0 0 (\d+)', schematic)
+        _vw = int(_m.group(1)) if _m else 640
+        if _vw >= 580:
+            _minw = max(580, min(_vw, 880))
+            sch_body = f'<p class="maphint scroll-hint">← 左右滑动示意图 →</p><div class="svgscroll" style="--svw:{_minw}px">{schematic}</div>'
+        else:
+            sch_body = schematic
     return f'''<section class="mappair" id="mp-{mid}">
 <div class="mph"><h3 id="mp-{mid}-t">{esc(title)}</h3></div>
 <div class="mpgrid">
-<figure class="schematic glass">{schematic}<div class="anim-ctrl" data-anim="route"><button type="button" class="btn sm anim-play" aria-label="播放或暂停路线动画">▶ 播放</button><input type="range" class="anim-scrub" min="0" max="100" value="0" aria-label="路线进度"><span class="anim-pct">0%</span></div><figcaption>{esc(caption)}</figcaption></figure>
+<figure class="schematic glass">{sch_body}<div class="anim-ctrl" data-anim="route"><button type="button" class="btn sm anim-play" aria-label="播放或暂停路线动画">▶ 播放</button><input type="range" class="anim-scrub" min="0" max="100" value="100" aria-label="路线进度"><span class="anim-pct">100%</span></div><figcaption>{esc(caption)}</figcaption></figure>
 <div class="livebox glass" data-map="{esc(mid)}">
   <div class="mapbar"><span class="mapbar-l">在线实景地图</span><div class="srcs" role="group" aria-label="底图来源">{btns}</div>{pl}</div>
   <div class="lmap" role="region" aria-label="{esc(title)} 交互地图"></div>

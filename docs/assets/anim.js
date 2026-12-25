@@ -80,8 +80,8 @@ function bind(box){
   });
   (box._bars||[]).forEach(function(el){ el.style.transform="scaleX(0)"; el.style.transition="transform .3s linear"; });
   box._t=0; box._playing=false; box._raf=0; box._dur=Math.max(4200, (box._paths.length||8)*500);
-  if(reduce) apply(box,1);
-  else apply(box,0);
+  /* v4.3: 默认展示完整完成态，点击「播放」时从 0 重播 */
+  apply(box,1);
   box._bound=1;
 }
 
@@ -132,11 +132,7 @@ function wire(box){
 }
 
 function maybeStart(box){
-  if(reduce){ bind(box); return; }
-  if(box._auto) return;
-  box._auto=1;
-  if(waiting.indexOf(box)<0) waiting.push(box);
-  schedulePump();
+  bind(box);
 }
 
 function schedulePump(){

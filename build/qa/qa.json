@@ -22,7 +22,7 @@
    {
     "id": "mmap-bible",
     "tabs": 5,
-    "h": 192,
+    "h": 203,
     "vh": 844,
     "hh": 102,
     "onescreen": true,
@@ -55,7 +55,7 @@
    {
     "id": "mmap-creeds",
     "tabs": 5,
-    "h": 247,
+    "h": 258,
     "vh": 844,
     "hh": 102,
     "onescreen": true,
@@ -88,7 +88,7 @@
    {
     "id": "mmap-places",
     "tabs": 5,
-    "h": 277,
+    "h": 258,
     "vh": 844,
     "hh": 102,
     "onescreen": true,
@@ -121,7 +121,7 @@
    {
     "id": "mmap-doctrine",
     "tabs": 5,
-    "h": 192,
+    "h": 203,
     "vh": 844,
     "hh": 102,
     "onescreen": true,
@@ -154,7 +154,7 @@
    {
     "id": "mmap-history",
     "tabs": 5,
-    "h": 247,
+    "h": 258,
     "vh": 844,
     "hh": 102,
     "onescreen": true,
@@ -210,8 +210,8 @@
    "contrast": [],
    "toc": {
     "f": 1,
-    "d": 8,
-    "all": 9,
+    "d": 9,
+    "all": 10,
     "ordered": "1",
     "ok": true
    }
@@ -220,7 +220,7 @@
    {
     "id": "mmap-intro",
     "tabs": 5,
-    "h": 247,
+    "h": 258,
     "vh": 844,
     "hh": 102,
     "onescreen": true,
@@ -231,7 +231,7 @@
    {
     "id": "mmap-speeches",
     "tabs": 5,
-    "h": 192,
+    "h": 203,
     "vh": 844,
     "hh": 102,
     "onescreen": true,
@@ -297,7 +297,7 @@
    {
     "id": "mmap-memory",
     "tabs": 5,
-    "h": 357,
+    "h": 368,
     "vh": 844,
     "hh": 102,
     "onescreen": true,
@@ -341,7 +341,7 @@
    {
     "id": "mmap-journeys",
     "tabs": 5,
-    "h": 247,
+    "h": 258,
     "vh": 844,
     "hh": 102,
     "onescreen": true,
@@ -421,7 +421,9 @@
   "sw": 390,
   "vw": 390,
   "off": [],
-  "clip": [],
+  "clip": [
+   "LI.:Westminster Theologi"
+  ],
   "hdr": [],
   "errs": [],
   "title": "来源 · 校验 · 使徒行传深读 GROKstudy",
@@ -440,7 +442,7 @@
    {
     "id": "mmap-sources",
     "tabs": 5,
-    "h": 177,
+    "h": 203,
     "vh": 844,
     "hh": 102,
     "onescreen": true,
@@ -463,8 +465,8 @@
    "contrast": [],
    "toc": {
     "f": 1,
-    "d": 10,
-    "all": 11,
+    "d": 11,
+    "all": 12,
     "ordered": "1",
     "ok": true
    }
@@ -473,7 +475,7 @@
    {
     "id": "mmap-threads",
     "tabs": 5,
-    "h": 177,
+    "h": 203,
     "vh": 844,
     "hh": 102,
     "onescreen": true,
@@ -484,7 +486,7 @@
    {
     "id": "mmap-people",
     "tabs": 5,
-    "h": 247,
+    "h": 258,
     "vh": 844,
     "hh": 102,
     "onescreen": true,
@@ -705,8 +707,8 @@
    "contrast": [],
    "toc": {
     "f": 1,
-    "d": 8,
-    "all": 9,
+    "d": 9,
+    "all": 10,
     "ordered": "1",
     "ok": true
    }
@@ -958,8 +960,8 @@
    "contrast": [],
    "toc": {
     "f": 1,
-    "d": 10,
-    "all": 11,
+    "d": 11,
+    "all": 12,
     "ordered": "1",
     "ok": true
    }
@@ -1200,8 +1202,8 @@
    "contrast": [],
    "toc": {
     "f": 1,
-    "d": 8,
-    "all": 9,
+    "d": 9,
+    "all": 10,
     "ordered": "1",
     "ok": true
    }
@@ -1453,8 +1455,8 @@
    "contrast": [],
    "toc": {
     "f": 1,
-    "d": 10,
-    "all": 11,
+    "d": 11,
+    "all": 12,
     "ordered": "1",
     "ok": true
    }
@@ -1695,8 +1697,8 @@
    "contrast": [],
    "toc": {
     "f": 1,
-    "d": 8,
-    "all": 9,
+    "d": 9,
+    "all": 10,
     "ordered": "1",
     "ok": true
    }
@@ -1948,8 +1950,8 @@
    "contrast": [],
    "toc": {
     "f": 1,
-    "d": 10,
-    "all": 11,
+    "d": 11,
+    "all": 12,
     "ordered": "1",
     "ok": true
    }
@@ -2190,8 +2192,8 @@
    "contrast": [],
    "toc": {
     "f": 1,
-    "d": 8,
-    "all": 9,
+    "d": 9,
+    "all": 10,
     "ordered": "1",
     "ok": true
    }
@@ -2443,8 +2445,8 @@
    "contrast": [],
    "toc": {
     "f": 1,
-    "d": 10,
-    "all": 11,
+    "d": 11,
+    "all": 12,
     "ordered": "1",
     "ok": true
    }
@@ -2685,8 +2687,8 @@
    "contrast": [],
    "toc": {
     "f": 1,
-    "d": 8,
-    "all": 9,
+    "d": 9,
+    "all": 10,
     "ordered": "1",
     "ok": true
    }
@@ -2938,8 +2940,8 @@
    "contrast": [],
    "toc": {
     "f": 1,
-    "d": 10,
-    "all": 11,
+    "d": 11,
+    "all": 12,
     "ordered": "1",
     "ok": true
    }

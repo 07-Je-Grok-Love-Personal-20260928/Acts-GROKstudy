@@ -4,6 +4,7 @@ from geo import actsmap, JOURNEYS
 from maps_ui import mappair, thematic_pair
 from anim_ui import render_anim
 from mmap_ui import mmap_history
+from v43_diagrams import unified_timeline_svg
 TL=[(30,"c","耶稣受死、复活；四十天显现；升天（徒1）","约主后 30 年（另说 33 年）"),(30,"c","五旬节圣灵降临，三千人受洗（徒2）",""),(31,"c","彼得约翰被捕；亚拿尼亚与撒非喇（徒3–5）","约 30–33"),
     (33,"c","选立七人；司提反殉道（徒6–7）","约 33–34"),(34,"c","大逼迫；腓利往撒马利亚、太监（徒8）",""),(34,"p","扫罗在大马士革路上归信（徒9）","约 33–35"),(37,"p","保罗首访耶路撒冷十五天，回大数（徒9:26-30；加1:18）","约 36–37"),
     (37,"w","卡利古拉继位（37–41）",""),(38,"c","彼得在吕大、约帕；哥尼流归主（徒9:32–10）","约 38–40"),(41,"w","革老丢继位（41–54）；亚基帕一世统治全犹太",""),(43,"c","安提阿教会；“基督徒”之名；巴拿巴请保罗来（徒11）","约 43–44"),
@@ -51,8 +52,9 @@ OFF=[("革老丢（Claudius）","皇帝","41–54","饥荒（11:28）；逐犹�
 def build():
     b=[mmap_history()]
     b.append('<h2 id="h1">一、时间线（主后 30–70）</h2><p class="note">年代为保守学者常用的近似值；定年锚点：亚基帕一世之死（44）、革老丢逐犹太人（49）、迦流铭文（51–52）、非斯都接任（约 59/60）。点播放可沿时间轴回放精选节点。</p>'+timeline()+render_anim('tlplay', items=[(30,'升天·五旬节','徒1–2'),(34,'司提反·扫罗','徒7–9'),(40,'哥尼流','徒10'),(44,'希律之死','徒12'),(49,'会议','徒15'),(52,'迦流','徒18'),(57,'被捕','徒21'),(60,'抵达罗马','徒28')]))
-    b.append('<h3 id="h1b">📊 章节 × 年代</h3><figure class="glass gwrap">'+gantt()+'<figcaption>28 章覆盖约 32 年：前 12 章约 14 年，后 16 章约 16 年——保罗的旅程占了全书的一半以上篇幅。</figcaption></figure>')
-    b.append('<h2 id="h1b">二、福音怎样长大：八次进展报告</h2>'+render_anim('growth'))
+    b.append('<h3 id="h1a">📊 章节 × 年代（甘特图）</h3><figure class="glass gwrap"><p class="maphint scroll-hint">← 左右滑动甘特图查看 46–62 年 →</p><div class="svgscroll" style="--svw:760px">'+gantt()+'</div><figcaption>28 章覆盖约 32 年：前 12 章约 14 年，后 16 章约 16 年——保罗的旅程占了全书的一半以上篇幅。</figcaption></figure>')
+    b.append('<h3 id="h1c">🔗 使徒行传 × 保罗书信合并总览时间轴</h3>'+unified_timeline_svg())
+    b.append('<h2 id="h1b">二、福音怎样长大：八次进展报告</h2><p class="note">'+md("注：本站两处统计口径完全一致——由**六个路加总结句**（{{徒6:7}}、{{徒9:31}}、{{徒12:24}}、{{徒16:5}}、{{徒19:20}}、{{徒28:31}}，见 ")+ '<a href="intro.html#n4">导论 · 六个进展报告</a>' + md("）加上**两次早期人数统计**（{{徒2:41}} 三千人、{{徒4:4}} 男丁约五千）合共八次里程碑。")+'</p>'+render_anim('growth'))
     b.append('<h2 id="h2">三、故事线：16 个场景</h2>'+story())
     lg='<button class="lb on" data-l="j0" style="--c:#2dd4bf">早期扩展（徒1–12）</button>'+"".join(f'<button class="lb on" data-l="{j}" style="--c:{c}">{n}</button>' for j,n,c,_ in JOURNEYS)
     sch=f'<div class="maptools">{lg}<button type="button" class="lb play" id="playroutes">▶ 播放示意路线</button></div><p class="maphint">👉 手机上可左右滑动示意图</p><div class="mapscroll" id="bigmap">{actsmap(INFO)}</div><div id="cityinfo" class="cityinfo" aria-live="polite">点按示意图上的城市，查看使徒行传中发生在那里的事。</div>'

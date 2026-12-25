@@ -3,12 +3,16 @@
 from common import md, esc
 
 CTRL = '''<div class="anim-ctrl" data-anim="{aid}"><button type="button" class="btn sm anim-play" aria-label="播放或暂停">▶ 播放</button>
-<input type="range" class="anim-scrub" min="0" max="100" value="0" aria-label="动画进度"><span class="anim-pct">0%</span></div>'''
+<input type="range" class="anim-scrub" min="0" max="100" value="100" aria-label="动画进度"><span class="anim-pct">100%</span></div>'''
 
+import re as _re
 def _box(aid, title, hid, svg, cap):
+    m = _re.search(r'viewBox="0 0 (\d+)', svg)
+    vw = int(m.group(1)) if m else 760
+    minw = max(620, min(vw, 880))
     return f'''<section class="animbox glass" id="{hid}" data-anim="{aid}">
 <h3 id="{hid}-t">{esc(title)}</h3>
-<figure class="animfig">{svg}{CTRL.format(aid=aid)}<figcaption>{esc(cap)}</figcaption></figure>
+<figure class="animfig"><p class="maphint scroll-hint">← 左右滑动查看完整图示 →</p><div class="svgscroll" style="--svw:{minw}px">{svg}</div>{CTRL.format(aid=aid)}<figcaption>{esc(cap)}</figcaption></figure>
 </section>'''
 
 def growth_chart():
@@ -25,17 +29,17 @@ def growth_chart():
     ]
     bars=""
     for i,(at,ref,lab,note) in enumerate(rows):
-        y=48+i*36
-        w=80+at*520
+        y=56+i*42
+        w=70+at*420
         bars+=f'''<g class="sn grow" data-at="{at:.2f}">
-          <rect class="gbar" x="180" y="{y}" width="{w}" height="22" rx="6" fill="#f5b942" style="transform-origin:180px {y+11}px"/>
-          <text x="172" y="{y+16}" text-anchor="end" fill="#ffd36b" font-size="12">{esc(ref)}</text>
-          <text x="{180+w+8}" y="{y+16}" fill="#e8ecf6" font-size="13" font-weight="700">{esc(lab)}</text>
-          <text x="180" y="{y-2}" fill="#a5b0c8" font-size="10">{esc(note)}</text>
+          <rect class="gbar" x="126" y="{y}" width="{w:.0f}" height="24" rx="6" fill="#f5b942" style="transform-origin:126px {y+12}px"/>
+          <text x="116" y="{y+17}" text-anchor="end" fill="#ffd36b" font-size="14" font-weight="700">{esc(ref)}</text>
+          <text x="{126+w+12:.0f}" y="{y+17}" fill="#e8ecf6" font-size="14.5" font-weight="700">{esc(lab)}</text>
+          <text x="126" y="{y-4}" fill="#b7c3db" font-size="12">{esc(note)}</text>
         </g>'''
-    svg=f'''<svg class="cmo anim-svg growth" viewBox="0 0 860 360" role="img" aria-label="福音扩展进展图">
-      <rect width="860" height="360" fill="#152445"/>
-      <text x="16" y="26" fill="#ffd36b" font-size="16" font-weight="700">福音怎样「长大」：八次进展报告</text>
+    svg=f'''<svg class="cmo anim-svg growth" viewBox="0 0 920 404" role="img" aria-label="福音扩展进展图">
+      <rect width="920" height="404" fill="#152445"/>
+      <text x="18" y="30" fill="#ffd36b" font-size="17" font-weight="700">福音怎样「长大」：八次进展报告（六次路加总结句 + 两次早期人数统计）</text>
       {bars}
     </svg>'''
     return _box("growth","福音扩展：八次进展报告","an-growth",svg,

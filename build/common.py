@@ -215,7 +215,7 @@ def site_toc(fn):
         open_="true" if cur else "true"
         out.append(f'<li class="tl1{" curp" if cur else ""}" data-id="site-{i}"><div class="toc-row">'
                    f'<button type="button" class="tw" aria-expanded="{open_}" aria-label="折叠「{esc(g)}」" data-for="site-{i}"></button>'
-                   f'<a href="{hs[0]}" class="t1"><span class="tn">{cn_num(i)}</span>{esc(g)}</a></div>'
+                   f'<a href="{hs[0]}" class="t1"><span class="tn">{cn_num(i)}、</span>{esc(g)}</a></div>'
                    f'<ol class="toc-kids">{kids}</ol></li>')
     out.append('</ol>')
     return "".join(out)
@@ -298,7 +298,7 @@ def page(fn, title, sub, body, hero_cls="", extra_head="", maps=False):
 <button type="button" class="btn ghost sm" id="toc-cl" title="收起二级与三级">收起下级</button>
 <button class="ib sm" id="tocx" aria-label="收起目录">✕</button></div>
 <input id="tocq" type="search" placeholder="筛选目录…" aria-label="筛选目录"></div>
-<div class="toc-sec"><h2 class="toc-sh">站内导航</h2>{site_toc(fn)}</div>
+<details class="toc-sec toc-site-wrap" open><summary class="toc-sh">站内导航 <span class="toc-sh-hint">点按展开/收起</span></summary>{site_toc(fn)}</details>
 <div class="toc-sec"><h2 class="toc-sh">本页目录</h2><ol class="toc-l toc-page">{toc_from(body)}</ol></div>
 </aside>
 <div id="tocresizer" class="toc-resizer" role="separator" aria-orientation="vertical" aria-valuemin="220" aria-valuemax="640" aria-label="拖动以调整目录宽度，双击恢复默认" tabindex="0"></div>

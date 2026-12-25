@@ -613,3 +613,101 @@ main .vr,.flip,.anim-play,.srcs button,details>summary,.maptools .lb,#toc-ex,#to
   .icmap .icm-t,.icmap .mmap-kw,.icmap .mmap-band{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
 }
 @media print{.icmap{break-inside:avoid}.mmap-pane[hidden]{display:block!important}}
+
+/* === v4.3.0-20261225: readable SVGs, discussion Q&A, structured apps, tocbar/drawer/table/contrast/tap-target polish === */
+
+/* 1. Scrollable wide SVG containers & scroll hints */
+.svgscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:100%;border-radius:10px}
+.svgscroll>svg{display:block;width:100%;height:auto}
+.scroll-hint{display:none;margin:0 0 6px;font-size:12px;color:var(--mut);text-align:center;letter-spacing:.02em}
+@media (max-width:760px){
+  .scroll-hint{display:block}
+  .svgscroll>svg{min-width:var(--svw,680px);width:var(--svw,680px);max-width:none}
+}
+
+/* 2. Discussion Q&A blocks (28 chapters) with Q/A pill badges & collapsed answers */
+.co-disc{--co:#4fb3ff;border-left:4px solid var(--co);background:color-mix(in srgb,var(--co) 8%,var(--bg2))}
+.discq{margin:8px 0;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--bg) 72%,transparent);overflow:hidden}
+.discq>summary.dq-s{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;cursor:pointer;list-style:none;font-weight:600;line-height:1.55}
+.discq>summary.dq-s::-webkit-details-marker{display:none}
+.discq>summary.dq-s::after{content:"▸";margin-left:auto;color:var(--mut);font-size:13px;transition:transform .18s ease;flex:none;padding-left:6px}
+.discq[open]>summary.dq-s::after{transform:rotate(90deg)}
+.discq .dq-t{flex:1;min-width:0}
+.discq .dq-a{display:flex;align-items:flex-start;gap:8px;padding:10px 12px 12px;border-top:1px dashed var(--line);background:color-mix(in srgb,var(--co) 5%,transparent);line-height:1.68;font-size:.95em}
+.discq .dq-a>div{flex:1;min-width:0}
+.discq .qab{flex:none;margin-top:2px}
+
+/* 3. Structured application category badges (个人 / 教会 / 宣教) */
+.app-tag{display:inline-block;font-size:11.5px;font-weight:800;line-height:1.2;padding:2px 7px;margin-right:6px;border-radius:999px;background:color-mix(in srgb,var(--grn) 18%,transparent);color:var(--grn);border:1px solid color-mix(in srgb,var(--grn) 42%,transparent);vertical-align:1px}
+[data-theme=light] .app-tag,[data-theme=mist] .app-tag{color:#0b6b43;background:rgba(11,107,67,.10);border-color:rgba(11,107,67,.30)}
+
+/* 4. Expanded 8-perspective cards on bible.html */
+.views .view{display:flex;flex-direction:column}
+.views .view .vlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.views .view .vlinks a{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--glass2) 70%,transparent);text-decoration:none}
+.views .view .vlinks a:hover{border-color:var(--gold);color:var(--fg)}
+
+/* 5. Tocbar: prevent "隐藏" button overlap + clean fade */
+.tocbar{gap:6px;padding:0 8px 0 10px}
+.tocbar-in{padding-right:52px;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent 100%)}
+.tocbar-x{border-left:1px solid var(--line);box-shadow:-6px 0 8px -4px var(--bg);padding:4px 9px;border-radius:6px;white-space:nowrap}
+
+/* 6. Collapsible "站内导航" in TOC drawer */
+.toc-site-wrap>summary.toc-sh{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;user-select:none}
+.toc-site-wrap>summary.toc-sh::-webkit-details-marker{display:none}
+.toc-site-wrap .toc-sh-hint{font-size:11px;font-weight:500;color:var(--mut);opacity:.85}
+.toc-site-wrap>summary.toc-sh::after{content:"▾";font-size:12px;color:var(--mut);margin-left:6px;transition:transform .15s}
+.toc-site-wrap:not([open])>summary.toc-sh::after{transform:rotate(-90deg)}
+
+/* 7. Desktop sidebar TOC: prevent awkward single-character wraps */
+#toc .toc-l a{text-wrap:pretty;word-break:keep-all;overflow-wrap:break-word}
+
+/* 8. Tables: prevent awkward mid-word wraps + phone horizontal scroll hint */
+.tbl{position:relative}
+.tbl th,.tbl td{word-break:keep-all;overflow-wrap:break-word}
+.tbl th{white-space:nowrap}
+@media (max-width:760px){
+  .tbl.tbl-can-scroll::before{content:"← 左右滑动表格 →";display:block;font-size:11.5px;color:var(--mut);text-align:right;padding:2px 6px 4px;letter-spacing:.02em}
+  .tbl td{min-width:4.2em}
+}
+
+/* 9. Light & Mist scripture-link (.vr) contrast >= 4.5:1 */
+[data-theme=light] .vr{--rfc:#0f4c9e;color:#0f4c9e}
+[data-theme=mist] .vr{--rfc:#0c4694;color:#0c4694}
+
+/* 10. Bottom-right 2-dot dock refined spacing */
+.dock{right:10px;bottom:12px;gap:6px}
+
+/* 11. Phone polish: tighter 6px side margins (~12px total), legend on own row, larger tap targets, mtree branch connectors */
+@media (max-width:600px){
+  main{padding:0 max(6px, env(safe-area-inset-right,0px)) 74px max(6px, env(safe-area-inset-left,0px))}
+  .icmap{width:calc(100% + 2*max(6px, env(safe-area-inset-left,0px)));max-width:none;margin-left:calc(-1 * max(6px, env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(6px, env(safe-area-inset-right,0px)));padding:8px 6px 6px;border-radius:0;border-left:0;border-right:0}
+  .icmap .mmap-h{gap:5px 8px}
+  .icmap h2.mmap-title{flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem}
+  .icmap .icm-k{flex:1 0 100%;order:3;margin-top:2px;font-size:11px;display:flex;flex-wrap:wrap;gap:6px 10px}
+  .co-disc,.co-hard,.co-app,.co-mem{padding-left:10px;padding-right:10px}
+
+  /* Enlarged touch hitboxes without bloating visual size */
+  .mmap-tab,.mmap-quiz,.toc-row .tw{position:relative}
+  .mmap-tab::after,.mmap-quiz::after,.toc-row .tw::after{content:"";position:absolute;inset:-6px -4px}
+  .vr{padding:3px 2px;margin:-3px 0}
+
+  /* Upgraded index.html mind-map tree connectors on phones */
+  .mtree{padding:12px 10px}
+  .mtree .mt-l1{display:block;position:relative;padding-left:16px;margin:8px 0 0;border-left:2px solid color-mix(in srgb,var(--gold) 55%,var(--line))}
+  .mtree .mt-l1>li{position:relative;margin:0 0 10px;padding-left:10px}
+  .mtree .mt-l1>li::before{content:"";position:absolute;left:-16px;top:16px;width:16px;height:2px;background:color-mix(in srgb,var(--gc,var(--gold)) 70%,var(--line))}
+  .mtree .mt-l1>li>ul{margin:6px 0 0 8px;padding-left:12px;border-left:1.5px dashed color-mix(in srgb,var(--gc,var(--gold)) 45%,var(--line))}
+  .mtree .mt-l1>li>ul>li{position:relative;margin:4px 0}
+  .mtree .mt-l1>li>ul>li::before{content:"";position:absolute;left:-12px;top:10px;width:9px;height:1.5px;background:color-mix(in srgb,var(--gc,var(--gold)) 45%,var(--line))}
+}
+
+/* v4.3.0 visual polish fixes */
+.w3 p .vr,.view p .vr,.kwc p .vr{display:inline!important;font-size:inherit!important;line-height:inherit!important;margin:0!important}
+.discq .qab{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;font-size:12px;font-weight:800;line-height:1}
+.discq .qab-q{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 50%,transparent)}
+.discq .qab-a{background:color-mix(in srgb,var(--blue) 20%,transparent);color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 45%,transparent)}
+[data-theme=light] .discq .qab-q,[data-theme=mist] .discq .qab-q{color:#8a5600;background:rgba(196,125,0,.14);border-color:rgba(196,125,0,.38)}
+[data-theme=light] .discq .qab-a,[data-theme=mist] .discq .qab-a{color:#0f4c9e;background:rgba(15,76,158,.12);border-color:rgba(15,76,158,.34)}
+
+.src li,.src a{overflow-wrap:anywhere;word-break:break-word;max-width:100%}

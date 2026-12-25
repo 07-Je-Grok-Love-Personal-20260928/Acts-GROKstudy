@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from common import md, esc, cq, verse_card
 from mmap_ui import mmap_intro, mmap_speeches
+from v43_diagrams import speech_compare_svg, textual_criticism_svg
 def rings():
     R=[(250,"#ff6b8b","直到地极","徒13–28 · 外邦世界 · 罗马"),(185,"#4fb3ff","撒马利亚","徒8 · 半个以色列"),(125,"#3fd39a","犹太全地","徒8–12 · 吕大、约帕、凯撒利亚"),(65,"#f5b942","耶路撒冷","徒1–7")]
     s='<figure class="glass reveal rings"><svg viewBox="0 0 560 560" role="img" aria-label="使徒行传1:8同心圆：耶路撒冷、犹太、撒马利亚、地极">'
@@ -48,13 +49,19 @@ def build():
       "".join(f'<tr><td><a href="{h}"><b>{a}</b></a></td><td>{c}</td><td>{d}</td><td>{e}</td><td>{f}</td><td>{g}</td></tr>' for a,c,d,e,f,g,h in [
       ("🔥 耶路撒冷","1–7","耶路撒冷","彼得、司提反","圣灵降临、教会诞生、逼迫","30–34","jerusalem.html"),("🌊 犹太·撒马利亚","8–12","撒马利亚、约帕、凯撒利亚、安提阿","腓利、扫罗、彼得","福音跨越种族边界","34–44","samaria.html"),
       ("⛵ 宣教旅行","13–19","安提阿 → 小亚细亚 → 欧洲 → 以弗所","保罗、巴拿巴、西拉","外邦人教会建立","46–57","missions.html"),("⛓️ 往罗马","20–28","耶路撒冷 → 凯撒利亚 → 罗马","被囚的保罗","见证到帝国心脏","57–62","rome.html")])+'</tbody></table></div>')
-    b.append('<h2 id="n4">四、六个进展报告：道的增长</h2><figure class="glass reveal gwrap">'+prchart()+'<figcaption>'+md("路加用六个“总结句”把全书分成六段：每一段都以**神的道兴旺**收尾，地理范围不断扩大。")+'</figcaption></figure>')
+    b.append('<h2 id="n4">四、六个进展报告：道的增长</h2><figure class="glass reveal gwrap"><p class="maphint scroll-hint">← 左右滑动查看六个进展报告 →</p><div class="svgscroll" style="--svw:760px">'+prchart()+'</div><figcaption>'+md("路加用六个“总结句”把全书分成六段（{{徒6:7}}、{{徒9:31}}、{{徒12:24}}、{{徒16:5}}、{{徒19:20}}、{{徒28:31}}），配合早期两次人数统计（{{徒2:41}} 三千人、{{徒4:4}} 男丁约五千），合称全书「八次进展报告」（动画柱图见 ") + '<a href="history.html#h1b">时间与地图 · 进展报告</a>' + md("）。")+'</figcaption></figure>')
     b.append('<div class="tbl"><table><thead><tr><th>报告</th><th>范围</th><th>经文</th><th>段落</th></tr></thead><tbody>'+"".join(f'<tr><td><b class="key">徒{r}</b></td><td>{pl}</td><td>{md("{{徒"+r+"}}")}</td><td>{rg}</td></tr>' for r,pl,t,rg in PR)+'</tbody></table></div>')
     b.append(mmap_speeches())
     b.append('<h2 id="n5">五、讲道一览（全书约三分之一是讲章）</h2><div class="tbl"><table><thead><tr><th>讲者</th><th>场合</th><th>经文</th><th>听众</th><th>引用旧约</th><th>核心</th></tr></thead><tbody>'+"".join(f'<tr><td><b>{a}</b></td><td>{c}</td><td>徒{d}</td><td>{e}</td><td>{f}</td><td>{g}</td></tr>' for a,c,d,e,f,g in SP)+'</tbody></table></div>')
+    b.append(speech_compare_svg())
     b.append(f'<div class="callout key-c"><b>⭐ 讲道的共同骨架（kerygma）：</b>{md("①旧约应许已应验 → ②耶稣的生平、受死（人的罪）→ ③神叫祂复活（神的翻案）→ ④使徒是见证人 → ⑤**悔改、信、受洗、得赦罪与圣灵** → ⑥将来的审判。这正是改革宗讲道「以基督为中心、以圣经为根据、呼召悔改信靠」的范本。")}</div>')
     b.append('<h2 id="n6">六、文学设计：平行结构</h2><h3 id="n6a">🪞 路加福音 ↔ 使徒行传</h3><div class="tbl"><table><thead><tr><th>主题</th><th>路加福音</th><th>使徒行传</th></tr></thead><tbody>'+"".join(f'<tr><td>{a}</td><td>{c}</td><td>{d}</td></tr>' for a,c,d in LA)+'</tbody></table></div><p class="note">平行的目的：<b class="key">教会走主所走的路</b>——同一圣灵、同一使命、同样受苦、同样得胜。</p>')
     b.append('<h3 id="n6b">⚖️ 彼得 ↔ 保罗</h3><div class="tbl"><table><thead><tr><th>事件</th><th>彼得（1–12）</th><th>保罗（13–28）</th></tr></thead><tbody>'+"".join(f'<tr><td>{a}</td><td>徒{c}</td><td>徒{d}</td></tr>' for a,c,d in PP)+'</tbody></table></div><p class="note">平行的目的：证明外邦人的使徒保罗与犹太人的使徒彼得有同样的权柄、传同一福音（参 {{加2:7-9}}）。</p>'.replace("{{加2:7-9}}","加2:7-9"))
     b.append('<h2 id="n7">七、怎样读：描述性 vs 规范性</h2><div class="two"><div class="card glass"><h4>✅ 规范性（今天仍要遵行）</h4><ul class="apps"><li>'+md("经文明确吩咐、书信确认：悔改、信、受洗（{{徒2:38}}）；恒守使徒教训、交接、擘饼、祈祷（{{徒2:42}}）")+'</li><li>'+md("按立长老（{{徒14:23}}；{{徒20:28}}）")+'</li><li>'+md("顺从神不顺从人（{{徒5:29}}）")+'</li><li>'+md("向万民传福音（{{徒1:8}}）")+'</li></ul></div><div class="card glass"><h4>📜 描述性（一次性/不作模板）</h4><ul class="apps"><li>'+md("五旬节的风声与火舌；**圣灵降临的四个里程碑**（2、8、10、19 章）")+'</li><li>'+md("凡物公用（自愿而非强制，{{徒5:4}}）")+'</li><li>'+md("掣签选使徒（圣灵降临前，{{徒1:26}}）")+'</li><li>'+md("使徒的神迹奇事（“使徒的凭据”，{{林后12:12}}）")+'</li></ul></div></div>')
     b.append(cq(("bc",7,"我们相信，圣经中包含了神全部的旨意；我们也相信它对人得救所必须信的一切真理作了充分的教导。")))
+    b.append('<h2 id="n8">八、文本鉴別与西方文本（为何 8:37 与 15:34 不在正文中？）</h2>')
+    b.append('<div class="card glass"><p>'+md("读使徒行传时，细心的读者会发现：在**和合本修订版（RCUV 2010）**中，徒8:37 与 徒15:34 的节号留空并附有脚注说明「有古卷在此有……」。这不是现代译本「删减圣经」，而是新约**文本鉴別（textual criticism）**如实呈现最早抄本原貌的结果。")+'</p>'
+             '<p>'+md("使徒行传在古代流传中形成了两大主要抄本传统：一是**亚历山大文本**（以 4 世纪西奈抄本、梵蒂冈抄本与早期蒲草纸抄本为代表，文字精炼，为现代主流译本依据）；二是**西方文本**（以 5 世纪**贝扎抄本 Codex Bezae** 为代表，篇幅比前者长约 8%–10%，常在叙事处补充背景细节或早期教会的受洗认信句）。例如 徒8:37 反映了早期教会受洗前问答的认信传统，徒15:34 则是抄写者为解释为何西拉在 {{徒15:40}} 仍在安提阿而补上的过渡句。")+'</p>'
+             '<p>'+md("**欧陆改革宗对圣经保守的立场：**正如比利时信条第 3–7 条与威斯敏斯特信条 1.8 所宣告的，上帝在祂奇妙的护理中保守了祂的话语历代纯正。新约抄本数量极多（逾五千份希腊文抄本），使学者能高度准确地复原原文；**没有任何一处抄本异文动摇基督的神性、因信称义、圣灵位格或任何核心教义**（延伸说明亦见 ") + '<a href="sources.html#s3">来源与说明</a>' + md("）。")+'</p></div>')
+    b.append(textual_criticism_svg())
     return "".join(b)
