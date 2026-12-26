@@ -1,66 +1,66 @@
 {
   "desk-1x": {
     "index.html": {
-      "fps": 60.5,
+      "fps": 60.1,
       "jank": 0,
       "max": 16.8,
-      "frames": 89,
-      "ms": 1471.2,
+      "frames": 93,
+      "ms": 1546.7,
       "longTasks": 0,
       "longMs": 0,
-      "scrollH": 5099
+      "scrollH": 5299
     },
     "history.html": {
-      "fps": 60.3,
+      "fps": 60.4,
       "jank": 0,
       "max": 16.8,
-      "frames": 185,
-      "ms": 3066.9,
+      "frames": 176,
+      "ms": 2915.5,
       "longTasks": 0,
       "longMs": 0,
-      "scrollH": 9706
+      "scrollH": 9272
     },
     "rome.html": {
-      "fps": 58.5,
-      "jank": 4,
-      "max": 66.6,
-      "frames": 205,
-      "ms": 3504.9,
-      "longTasks": 1,
-      "longMs": 67,
-      "scrollH": 20862
+      "fps": 59.6,
+      "jank": 1,
+      "max": 49.9,
+      "frames": 209,
+      "ms": 3505.1,
+      "longTasks": 2,
+      "longMs": 137,
+      "scrollH": 21254
     }
   },
   "desk-4x": {
     "index.html": {
-      "fps": 59.5,
-      "jank": 1,
-      "max": 33.4,
-      "frames": 89,
-      "ms": 1495.6,
+      "fps": 60.1,
+      "jank": 0,
+      "max": 16.8,
+      "frames": 93,
+      "ms": 1547.9,
       "longTasks": 0,
       "longMs": 0,
-      "scrollH": 5099
+      "scrollH": 5299
     },
     "history.html": {
-      "fps": 55.3,
-      "jank": 13,
-      "max": 66.7,
-      "frames": 185,
-      "ms": 3345.7,
+      "fps": 59.7,
+      "jank": 2,
+      "max": 50,
+      "frames": 176,
+      "ms": 2948.3,
       "longTasks": 2,
-      "longMs": 173,
-      "scrollH": 9706
+      "longMs": 117,
+      "scrollH": 9272
     },
     "rome.html": {
-      "fps": 56.2,
-      "jank": 4,
-      "max": 133.4,
-      "frames": 197,
-      "ms": 3502.3,
-      "longTasks": 4,
-      "longMs": 372,
-      "scrollH": 20862
+      "fps": 53.4,
+      "jank": 9,
+      "max": 216.7,
+      "frames": 188,
+      "ms": 3519.1,
+      "longTasks": 3,
+      "longMs": 354,
+      "scrollH": 18886
     }
   },
   "phone-1x": {
@@ -68,63 +68,63 @@
       "fps": 60.1,
       "jank": 0,
       "max": 16.8,
-      "frames": 203,
-      "ms": 3379.3,
+      "frames": 188,
+      "ms": 3125.8,
       "longTasks": 1,
-      "longMs": 75,
-      "scrollH": 10504
+      "longMs": 76,
+      "scrollH": 9815
     },
     "history.html": {
       "fps": 60.1,
       "jank": 0,
       "max": 16.8,
       "frames": 211,
-      "ms": 3508.5,
-      "longTasks": 1,
-      "longMs": 96,
-      "scrollH": 13836
+      "ms": 3508.2,
+      "longTasks": 0,
+      "longMs": 0,
+      "scrollH": 13184
     },
     "rome.html": {
-      "fps": 60.3,
-      "jank": 0,
-      "max": 16.8,
-      "frames": 211,
-      "ms": 3502,
-      "longTasks": 1,
-      "longMs": 65,
-      "scrollH": 26817
+      "fps": 59.7,
+      "jank": 1,
+      "max": 50,
+      "frames": 209,
+      "ms": 3503.2,
+      "longTasks": 2,
+      "longMs": 109,
+      "scrollH": 24306
     }
   },
   "phone-4x": {
     "index.html": {
-      "fps": 59.8,
-      "jank": 1,
-      "max": 33.3,
-      "frames": 203,
-      "ms": 3397.2,
+      "fps": 56,
+      "jank": 13,
+      "max": 50,
+      "frames": 188,
+      "ms": 3359.7,
       "longTasks": 1,
-      "longMs": 91,
-      "scrollH": 10504
+      "longMs": 105,
+      "scrollH": 9815
     },
     "history.html": {
-      "fps": 59.1,
-      "jank": 4,
+      "fps": 58.3,
+      "jank": 7,
       "max": 33.4,
-      "frames": 208,
-      "ms": 3517,
+      "frames": 205,
+      "ms": 3518.8,
       "longTasks": 1,
-      "longMs": 88,
-      "scrollH": 13889
+      "longMs": 193,
+      "scrollH": 13184
     },
     "rome.html": {
-      "fps": 56.7,
-      "jank": 3,
-      "max": 149.9,
-      "frames": 199,
-      "ms": 3506.7,
+      "fps": 54.6,
+      "jank": 9,
+      "max": 116.6,
+      "frames": 193,
+      "ms": 3534.2,
       "longTasks": 3,
-      "longMs": 335,
-      "scrollH": 26844
+      "longMs": 355,
+      "scrollH": 23887
     }
   }
 }

@@ -3,7 +3,7 @@ from common import md, esc, cq, verse_card
 from mmap_ui import mmap_intro, mmap_speeches
 from v43_diagrams import speech_compare_svg, textual_criticism_svg
 def rings():
-    R=[(250,"#ff6b8b","直到地极","徒13–28 · 外邦世界 · 罗马"),(185,"#4fb3ff","撒马利亚","徒8 · 半个以色列"),(125,"#3fd39a","犹太全地","徒8–12 · 吕大、约帕、凯撒利亚"),(65,"#f5b942","耶路撒冷","徒1–7")]
+    R=[(250,"var(--spink)","直到地极","徒13–28 · 外邦世界 · 罗马"),(185,"var(--sblue)","撒马利亚","徒8 · 半个以色列"),(125,"var(--sgrn)","犹太全地","徒8–12 · 吕大、约帕、凯撒利亚"),(65,"var(--sgold)","耶路撒冷","徒1–7")]
     s='<figure class="glass reveal rings"><svg viewBox="0 0 560 560" role="img" aria-label="使徒行传1:8同心圆：耶路撒冷、犹太、撒马利亚、地极">'
     for i,(r,c,t,d) in enumerate(R):
         s+=f'<circle cx="280" cy="280" r="{r}" fill="{c}" fill-opacity=".14" stroke="{c}" stroke-width="3" class="ring" style="--d:{(3-i)*300}ms"/>'
@@ -20,7 +20,7 @@ def prchart():
     for i,(r,pl,t,rg) in enumerate(PR):
         x=90+i*165; y=240-i*38; pts.append((x,y))
         s+=f'<rect x="{x-60}" y="{y}" width="120" height="{290-y}" rx="10" fill="hsl({40+i*55},80%,60%)" fill-opacity=".28" stroke="hsl({40+i*55},80%,60%)"/><text x="{x}" y="{y-12}" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor">徒{r}</text><text x="{x}" y="{min(y+30,280)}" text-anchor="middle" font-size="15" fill="currentColor">{pl.split(" · ")[0]}</text><text x="{x}" y="315" text-anchor="middle" font-size="14" fill="currentColor" opacity=".8">{rg}</text>'
-    s+='<polyline points="'+" ".join(f"{x},{y-46}" for x,y in pts)+'" fill="none" stroke="#f5b942" stroke-width="4" stroke-dasharray="8 6" class="draw"/>'
+    s+='<polyline points="'+" ".join(f"{x},{y-46}" for x,y in pts)+'" fill="none" stroke="var(--sgold)" stroke-width="4" stroke-dasharray="8 6" class="draw"/>'
     return s+'</svg>'
 SP=[("彼得","五旬节","2:14-40","犹太群众","约珥 2；诗 16；诗 110","你们钉死的，神立祂为主为基督；悔改受洗"),("彼得","所罗门廊","3:12-26","圣殿百姓","申 18；创 22","生命的主被杀；先知像摩西；万族得福"),("彼得","公会","4:8-12","宗教领袖","诗 118","除祂以外别无拯救"),
     ("司提反","公会","7:2-53","公会","以色列历史全览","神不住人手所造的；你们常时抗拒圣灵"),("彼得","哥尼流家","10:34-43","外邦人","（宣讲耶稣生平）","神不偏待人；凡信祂的人必因祂的名得蒙赦罪"),
@@ -40,7 +40,7 @@ def build():
     b.append('<h2 id="n2">二、为什么写？——五个目的</h2>')
     P=[("🔗","接续“开头”","耶稣“开头”所行所教（{{徒1:1}}），在升天后藉圣灵与使徒**继续**：教会的历史就是基督的工作。"),
        ("🌍","证明万国蒙福","神的救恩从犹太人到撒马利亚人、太监、外邦人：亚伯拉罕之约与先知应许的应验（{{徒13:47}}）。"),
-       ("⚖️","辩护（apologia）","罗马官员一再宣告基督徒无罪（迦流、吕西亚、非斯都、亚基帕）：福音不是颠覆罗马的运动。"),
+       ("⚖️","辩护","罗马官员一再宣告基督徒无罪（迦流、吕西亚、非斯都、亚基帕）：福音不是颠覆罗马的运动。"),
        ("📜","证实保罗","保罗与彼得、耶路撒冷教会在福音上一致；外邦人宣教出于神，不是保罗的私意。"),
        ("💪","坚固教会","面对逼迫与内部问题，读者确知：神的道不被捆绑，**主的道大大兴旺，而且得胜**（{{徒19:20}}）。")]
     b.append('<div class="why3">'+"".join(f'<div class="w3 glass reveal"><span>{a}</span><b>{c}</b><p>{md(d)}</p></div>' for a,c,d in P)+'</div>')
@@ -54,14 +54,14 @@ def build():
     b.append(mmap_speeches())
     b.append('<h2 id="n5">五、讲道一览（全书约三分之一是讲章）</h2><div class="tbl"><table><thead><tr><th>讲者</th><th>场合</th><th>经文</th><th>听众</th><th>引用旧约</th><th>核心</th></tr></thead><tbody>'+"".join(f'<tr><td><b>{a}</b></td><td>{c}</td><td>徒{d}</td><td>{e}</td><td>{f}</td><td>{g}</td></tr>' for a,c,d,e,f,g in SP)+'</tbody></table></div>')
     b.append(speech_compare_svg())
-    b.append(f'<div class="callout key-c"><b>⭐ 讲道的共同骨架（kerygma）：</b>{md("①旧约应许已应验 → ②耶稣的生平、受死（人的罪）→ ③神叫祂复活（神的翻案）→ ④使徒是见证人 → ⑤**悔改、信、受洗、得赦罪与圣灵** → ⑥将来的审判。这正是改革宗讲道「以基督为中心、以圣经为根据、呼召悔改信靠」的范本。")}</div>')
+    b.append(f'<div class="callout key-c"><b>⭐ 讲道的共同骨架：</b>{md("①旧约应许已应验 → ②耶稣的生平、受死（人的罪）→ ③神叫祂复活（神的翻案）→ ④使徒是见证人 → ⑤**悔改、信、受洗、得赦罪与圣灵** → ⑥将来的审判。这正是改革宗讲道「以基督为中心、以圣经为根据、呼召悔改信靠」的范本。")}</div>')
     b.append('<h2 id="n6">六、文学设计：平行结构</h2><h3 id="n6a">🪞 路加福音 ↔ 使徒行传</h3><div class="tbl"><table><thead><tr><th>主题</th><th>路加福音</th><th>使徒行传</th></tr></thead><tbody>'+"".join(f'<tr><td>{a}</td><td>{c}</td><td>{d}</td></tr>' for a,c,d in LA)+'</tbody></table></div><p class="note">平行的目的：<b class="key">教会走主所走的路</b>——同一圣灵、同一使命、同样受苦、同样得胜。</p>')
     b.append('<h3 id="n6b">⚖️ 彼得 ↔ 保罗</h3><div class="tbl"><table><thead><tr><th>事件</th><th>彼得（1–12）</th><th>保罗（13–28）</th></tr></thead><tbody>'+"".join(f'<tr><td>{a}</td><td>徒{c}</td><td>徒{d}</td></tr>' for a,c,d in PP)+'</tbody></table></div><p class="note">平行的目的：证明外邦人的使徒保罗与犹太人的使徒彼得有同样的权柄、传同一福音（参 {{加2:7-9}}）。</p>'.replace("{{加2:7-9}}","加2:7-9"))
     b.append('<h2 id="n7">七、怎样读：描述性 vs 规范性</h2><div class="two"><div class="card glass"><h4>✅ 规范性（今天仍要遵行）</h4><ul class="apps"><li>'+md("经文明确吩咐、书信确认：悔改、信、受洗（{{徒2:38}}）；恒守使徒教训、交接、擘饼、祈祷（{{徒2:42}}）")+'</li><li>'+md("按立长老（{{徒14:23}}；{{徒20:28}}）")+'</li><li>'+md("顺从神不顺从人（{{徒5:29}}）")+'</li><li>'+md("向万民传福音（{{徒1:8}}）")+'</li></ul></div><div class="card glass"><h4>📜 描述性（一次性/不作模板）</h4><ul class="apps"><li>'+md("五旬节的风声与火舌；**圣灵降临的四个里程碑**（2、8、10、19 章）")+'</li><li>'+md("凡物公用（自愿而非强制，{{徒5:4}}）")+'</li><li>'+md("掣签选使徒（圣灵降临前，{{徒1:26}}）")+'</li><li>'+md("使徒的神迹奇事（“使徒的凭据”，{{林后12:12}}）")+'</li></ul></div></div>')
     b.append(cq(("bc",7,"我们相信，圣经中包含了神全部的旨意；我们也相信它对人得救所必须信的一切真理作了充分的教导。")))
     b.append('<h2 id="n8">八、文本鉴別与西方文本（为何 8:37 与 15:34 不在正文中？）</h2>')
-    b.append('<div class="card glass"><p>'+md("读使徒行传时，细心的读者会发现：在**和合本修订版（RCUV 2010）**中，徒8:37 与 徒15:34 的节号留空并附有脚注说明「有古卷在此有……」。这不是现代译本「删减圣经」，而是新约**文本鉴別（textual criticism）**如实呈现最早抄本原貌的结果。")+'</p>'
-             '<p>'+md("使徒行传在古代流传中形成了两大主要抄本传统：一是**亚历山大文本**（以 4 世纪西奈抄本、梵蒂冈抄本与早期蒲草纸抄本为代表，文字精炼，为现代主流译本依据）；二是**西方文本**（以 5 世纪**贝扎抄本 Codex Bezae** 为代表，篇幅比前者长约 8%–10%，常在叙事处补充背景细节或早期教会的受洗认信句）。例如 徒8:37 反映了早期教会受洗前问答的认信传统，徒15:34 则是抄写者为解释为何西拉在 {{徒15:40}} 仍在安提阿而补上的过渡句。")+'</p>'
+    b.append('<div class="card glass"><p>'+md("读使徒行传时，细心的读者会发现：在**和合本修订版（RCUV 2010）**中，徒8:37 与 徒15:34 的节号留空并附有脚注说明「有古卷在此有……」。这不是现代译本「删减圣经」，而是新约**文本鉴別**如实呈现最早抄本原貌的结果。")+'</p>'
+             '<p>'+md("使徒行传在古代流传中形成了两大主要抄本传统：一是**亚历山大文本**（以 4 世纪西奈抄本、梵蒂冈抄本与早期蒲草纸抄本为代表，文字精炼，为现代主流译本依据）；二是**西方文本**（以 5 世纪**贝扎抄本 贝扎抄本** 为代表，篇幅比前者长约 8%–10%，常在叙事处补充背景细节或早期教会的受洗认信句）。例如 徒8:37 反映了早期教会受洗前问答的认信传统，徒15:34 则是抄写者为解释为何西拉在 {{徒15:40}} 仍在安提阿而补上的过渡句。")+'</p>'
              '<p>'+md("**欧陆改革宗对圣经保守的立场：**正如比利时信条第 3–7 条与威斯敏斯特信条 1.8 所宣告的，上帝在祂奇妙的护理中保守了祂的话语历代纯正。新约抄本数量极多（逾五千份希腊文抄本），使学者能高度准确地复原原文；**没有任何一处抄本异文动摇基督的神性、因信称义、圣灵位格或任何核心教义**（延伸说明亦见 ") + '<a href="sources.html#s3">来源与说明</a>' + md("）。")+'</p></div>')
     b.append(textual_criticism_svg())
     return "".join(b)

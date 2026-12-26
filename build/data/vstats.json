@@ -1,8 +1,8 @@
 {
-"refs": 1832,
-"unique_refs": 791,
+"refs": 1902,
+"unique_refs": 793,
 "pages": {
-"index.html": 4,
+"index.html": 10,
 "bible.html": 113,
 "intro.html": 63,
 "history.html": 18,
@@ -12,10 +12,10 @@
 "missions.html": 185,
 "rome.html": 215,
 "threads.html": 28,
-"doctrine.html": 66,
+"doctrine.html": 93,
 "creeds.html": 56,
 "memory.html": 28,
-"sources.html": 2
+"sources.html": 3
 },
 "needed": 1292,
 "embedded": 1290,

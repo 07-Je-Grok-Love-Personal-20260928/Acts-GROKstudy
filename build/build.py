@@ -39,7 +39,7 @@ def grp(fn, title, sub, chs, intro):
     mid = fn.replace(".html", "")
     body = f'<h2 id="ov">🗂️ 本段总览</h2><div class="card glass"><p>{md(intro)}</p></div>' + mmap_chapters(chs, mid=mid, title=f"图标记忆地图 · {title}") + (mmap_journeys() if mid == "missions" else "") + mindtree(title, chs) + gtable(chs) + "".join(chapter(c) for c in chs)
     W(fn, page(fn, title, sub, body, maps=True))
-W("index.html", page("index.html", "使徒行传深读", "教会历史的第一章 · 28 章逐章 · 整本圣经与圣约 · 时间故事地图 · 欧陆改革宗 · 三项联合信条与三大信经逐字对照", p_misc.index(CH), "home"))
+W("index.html", page("index.html", "使徒行传", "复活升天的基督藉圣灵与圣道建立教会 · 28 章逐章 · 欧陆改革宗深读", p_misc.index(CH), "home"))
 W("bible.html", page("bible.html", "整本圣经与圣约", "先看全景：使徒行传在创造—堕落—救赎—成全的救赎历史与恩典之约中的位置", p_whole.build()))
 W("intro.html", page("intro.html", "导论 · 结构", "作者、读者、年代、写作目的；1:8 大纲；六个进展报告；讲道一览；路加福音与彼得/保罗平行", p_intro.build()))
 W("history.html", page("history.html", "时间 · 故事 · 地图", "主后 30–70 年：时间线、16 个场景、示意图＋多源实景地图、文化区域、罗马官员与真实世界", p_hist.build(), maps=True))
@@ -53,7 +53,7 @@ grp("missions.html", "宣教旅行 · 13–19 章", "安提阿差派 · 第一�
 grp("rome.html", "往罗马 · 20–28 章", "米利都告别 · 耶路撒冷被捕 · 五次辩护 · 船难 · 罗马", CH[19:28],
     "主后约 57–62 年。保罗像他的主一样定意上耶路撒冷，被捕、受审、上诉凯撒，经船难到罗马。罗马官员一再宣告他无罪；主的应许“也必怎样在罗马为我作见证”（{{徒23:11}}）一一成就。全书以“放胆传讲神国的道……并没有人禁止”（{{徒28:31}}）开放作结。")
 W("threads.html", page("threads.html", "主线 · 专题", "二十八章一句话核心、圣灵轨迹、教会职分、祷告、受苦、信条索引、人物速写、文学模式、行传到书信", p_threads.build(CH), maps=True))
-W("doctrine.html", page("doctrine.html", "改革宗专题", "十二个主题：从使徒行传经文到三项联合信条（CCI 逐字）与威斯敏斯特标准", p_doc.build()))
+W("doctrine.html", page("doctrine.html", "改革宗专题", "十五个欧陆改革宗专题：从使徒行传经文到三项联合信条与三大信经逐字对照", p_doc.build()))
 W("creeds.html", page("creeds.html", "三大普世信经", "使徒信经 · 尼西亚信经 · 亚他那修信经：干净背诵版（可朗读）、深度对比、为何有三份；三项联合信条比较", p_creed.build()))
 W("memory.html", page("memory.html", "记忆 · 自测", "口诀、数字、钥字、记忆卡、钥节填空、小考、记忆宫殿与 28 天计划", p_mem.build(CH)))
 json.dump([[k, str(a), b] for k, a, b in QUOTES], open(os.path.join(ROOT, "build", "quotes.json"), "w"), ensure_ascii=False, indent=0)

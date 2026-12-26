@@ -1,0 +1,13 @@
+desk-1x index.html {'fps': 60.1, 'jank': 0, 'max': 16.8, 'frames': 93, 'ms': 1546.7, 'longTasks': 0, 'longMs': 0, 'scrollH': 5299}
+desk-1x history.html {'fps': 60.4, 'jank': 0, 'max': 16.8, 'frames': 176, 'ms': 2915.5, 'longTasks': 0, 'longMs': 0, 'scrollH': 9272}
+desk-1x rome.html {'fps': 59.6, 'jank': 1, 'max': 49.9, 'frames': 209, 'ms': 3505.1, 'longTasks': 2, 'longMs': 137, 'scrollH': 21254}
+desk-4x index.html {'fps': 60.1, 'jank': 0, 'max': 16.8, 'frames': 93, 'ms': 1547.9, 'longTasks': 0, 'longMs': 0, 'scrollH': 5299}
+desk-4x history.html {'fps': 59.7, 'jank': 2, 'max': 50, 'frames': 176, 'ms': 2948.3, 'longTasks': 2, 'longMs': 117, 'scrollH': 9272}
+desk-4x rome.html {'fps': 53.4, 'jank': 9, 'max': 216.7, 'frames': 188, 'ms': 3519.1, 'longTasks': 3, 'longMs': 354, 'scrollH': 18886}
+phone-1x index.html {'fps': 60.1, 'jank': 0, 'max': 16.8, 'frames': 188, 'ms': 3125.8, 'longTasks': 1, 'longMs': 76, 'scrollH': 9815}
+phone-1x history.html {'fps': 60.1, 'jank': 0, 'max': 16.8, 'frames': 211, 'ms': 3508.2, 'longTasks': 0, 'longMs': 0, 'scrollH': 13184}
+phone-1x rome.html {'fps': 59.7, 'jank': 1, 'max': 50, 'frames': 209, 'ms': 3503.2, 'longTasks': 2, 'longMs': 109, 'scrollH': 24306}
+phone-4x index.html {'fps': 56, 'jank': 13, 'max': 50, 'frames': 188, 'ms': 3359.7, 'longTasks': 1, 'longMs': 105, 'scrollH': 9815}
+phone-4x history.html {'fps': 58.3, 'jank': 7, 'max': 33.4, 'frames': 205, 'ms': 3518.8, 'longTasks': 1, 'longMs': 193, 'scrollH': 13184}
+phone-4x rome.html {'fps': 54.6, 'jank': 9, 'max': 116.6, 'frames': 193, 'ms': 3534.2, 'longTasks': 3, 'longMs': 355, 'scrollH': 23887}
+wrote /workspace/Acts-GROKstudy/build/perf_v4.json

@@ -445,3 +445,48 @@ document.addEventListener('pointerover',function(e){
   else document.addEventListener('DOMContentLoaded', markScrollTables);
   addEventListener('resize', markScrollTables, {passive:true});
 })();
+
+/* v5.0: reference grouped topbar dropdowns (.ng > .ngb) + expand-to-level (.toclv) */
+(function(){
+  var ngs = Array.prototype.slice.call(document.querySelectorAll('.mainnav .ng'));
+  function closeAllNg(except){
+    ngs.forEach(function(ng){
+      if(ng !== except){
+        ng.classList.remove('open');
+        var b = ng.querySelector('.ngb');
+        if(b) b.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  ngs.forEach(function(ng){
+    var b = ng.querySelector('.ngb');
+    if(!b) return;
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = !ng.classList.contains('open');
+      closeAllNg(ng);
+      ng.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function(){ closeAllNg(null); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeAllNg(null); });
+
+  /* .toclv segmented expand-to-level bar */
+  var lvBtns = Array.prototype.slice.call(document.querySelectorAll('.toclv button[data-lv]'));
+  function applyTocLevel(lv){
+    lvBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.lv === lv)); });
+    var lis = Array.prototype.slice.call(document.querySelectorAll('#toc .toc-page li[data-id]'));
+    lis.forEach(function(li){
+      if(li.classList.contains('leaf')) return;
+      var myLv = li.classList.contains('tl1') ? 1 : (li.classList.contains('tl2') ? 2 : 3);
+      var collapse = myLv >= lv;
+      li.classList.toggle('is-collapsed', collapse);
+      var tw = li.querySelector(':scope > .toc-row .tw');
+      if(tw) tw.setAttribute('aria-expanded', collapse ? 'false' : 'true');
+    });
+  }
+  lvBtns.forEach(function(b){
+    b.addEventListener('click', function(){ applyTocLevel(+b.dataset.lv); });
+  });
+})();
